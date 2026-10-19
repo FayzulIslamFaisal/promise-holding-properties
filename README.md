@@ -57,21 +57,21 @@ middleware.ts                 # Route protection for /dashboard/*
 ### Layer Responsibilities
 
 ```
-┌─────────────────────────────────────────────────────┐
+┌──────────────────────────────────────────────────────┐
 │  Components / Pages                                  │
 │  Use hooks or call services directly                 │
-├─────────────────────────────────────────────────────┤
+├──────────────────────────────────────────────────────┤
 │  Hooks (src/hooks/)                                  │
 │  useApi(), useHeaderBanners(), useTestimonials()...  │
 │  Manage loading/error state for client components    │
-├─────────────────────────────────────────────────────┤
+├──────────────────────────────────────────────────────┤
 │  Services (src/services/)                            │
 │  authService, contentService                         │
 │  Map endpoints to typed function calls               │
-├─────────────────────────────────────────────────────┤
+├──────────────────────────────────────────────────────┤
 │  API Client (src/lib/api-client.ts)                  │
 │  fetch wrapper, auth header injection, error class   │
-└─────────────────────────────────────────────────────┘
+└──────────────────────────────────────────────────────┘
 ```
 
 ---
