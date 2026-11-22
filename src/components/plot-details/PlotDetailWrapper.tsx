@@ -80,7 +80,7 @@ const PlotDetailWrapper = ({ project, plot }: PlotDetailWrapperProps) => {
         <SecondaryBanner
           title={plotName}
           subtitle={`Premium Plot in ${projectName}`}
-          imageSrc={plotImage}
+          imageSrc={plot.banner_image || plotImage}
         />
 
         {/* Error Message Section */}
@@ -111,7 +111,7 @@ const PlotDetailWrapper = ({ project, plot }: PlotDetailWrapperProps) => {
       <SecondaryBanner
         title={plotName}
         subtitle={`Premium Plot in ${projectName}`}
-        imageSrc={plotImage}
+        imageSrc={plot.banner_image || plotImage}
       />
 
       {/* Property Information */}

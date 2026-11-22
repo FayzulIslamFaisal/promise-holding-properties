@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       openGraph: {
         title: blog.title,
         description: blog.short_description,
-        images: [blog.banner],
+        images: [blog.banner || blog.card_image || ""],
         type: "article",
         publishedTime: blog.created_at,
       },

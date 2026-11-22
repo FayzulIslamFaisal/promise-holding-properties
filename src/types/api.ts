@@ -272,6 +272,7 @@ export interface Blog {
   slug: string;
   short_description: string;
   description?: string;
+  card_image?: string;
   banner: string;
   banner_type: "image" | string;
   view_count: number;
@@ -363,6 +364,7 @@ export interface ApiPlot {
   land_area: number;
   price: number;
   image: string;
+  banner_image?: string;
   slug: string;
   // Optionals / Fallbacks for mapping to PlotDetail
   name?: string;
@@ -414,6 +416,7 @@ export interface PlotDetailsData {
   land_area: number;
   price: number;
   image: string;
+  banner_image?: string;
   slug: string;
   project: PlotProject;
   buildings: Building[];

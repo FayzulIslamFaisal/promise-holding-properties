@@ -15,6 +15,7 @@ export interface PlotDetail {
   totalPrice: number;
   description: string;
   image: string;
+  banner_image?: string;
   gallery: string[];
   features: string[];
   googleMapLink: string;

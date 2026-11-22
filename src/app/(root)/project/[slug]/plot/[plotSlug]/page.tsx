@@ -41,6 +41,7 @@ async function getMappedPlot(slug: string, plotSlug: string) {
       totalPrice: plotData.price || plotData.total_price || plotData.totalPrice || 0,
       description: plotData.description || "",
       image: plotData.image,
+      banner_image: plotData.banner_image || plotData.image,
       gallery: plotData.gallery || (plotData.image ? [plotData.image] : []),
       features: plotData.features || [],
       googleMapLink: plotData.google_map_link || plotData.googleMapLink || project.google_map_link,

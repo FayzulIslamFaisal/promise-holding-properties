@@ -81,7 +81,7 @@ const InsightsSection: React.FC = () => {
                   title={blog.title}
                   category={blog.tags?.split(',')[0] || "Blog"} // Assuming tags is comma separated
                   date={new Date(blog.created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                  image={blog.banner}
+                  image={blog.card_image || blog.banner}
                   excerpt={blog.short_description}
                   views={blog.view_count}
                 />

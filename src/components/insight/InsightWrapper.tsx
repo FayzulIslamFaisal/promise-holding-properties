@@ -14,7 +14,7 @@ const InsightWrapper: React.FC<InsightWrapperProps> = ({ blog }) => {
       <SecondaryBanner 
         title={blog.title} 
         subtitle="Insight & Analysis"
-        imageSrc={blog.banner} 
+        imageSrc={blog.banner || blog.card_image || ""} 
       />
 
       <section className="px-4">
