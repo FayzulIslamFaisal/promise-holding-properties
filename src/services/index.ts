@@ -14,3 +14,4 @@ export { metricService } from "./metric.service";
 export { blogService } from "./blog.service";
 export { settingService } from "./setting.service";
 export { siteVisitService } from "./site-visit.service";
+export { careerService } from "./career.service";

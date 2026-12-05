@@ -15,20 +15,26 @@ import { Textarea } from "../ui/textarea";
 import { Checkbox } from "../ui/checkbox";
 import { toast } from "sonner";
 import { Loader2, Upload, Paperclip } from "lucide-react";
+import { careerService } from "@/services";
+import { ApiError } from "@/lib/api-client";
 
 interface ApplicationModalProps {
   isOpen: boolean;
   onClose: () => void;
+  jobId?: number | null;
   jobTitle: string;
 }
+
+const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024;
 
 const ApplicationModal: React.FC<ApplicationModalProps> = ({
   isOpen,
   onClose,
+  jobId = null,
   jobTitle,
 }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [fileName, setFileName] = useState("");
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -47,11 +53,20 @@ const ApplicationModal: React.FC<ApplicationModalProps> = ({
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      setFileName(e.target.files[0].name);
-    } else {
-      setFileName("");
+    const file = e.target.files?.[0] ?? null;
+    if (!file) {
+      setResumeFile(null);
+      return;
     }
+
+    if (file.size > MAX_RESUME_SIZE_BYTES) {
+      toast.error("Resume size must not exceed 5MB.");
+      e.target.value = "";
+      setResumeFile(null);
+      return;
+    }
+
+    setResumeFile(file);
   };
 
   const handleCheckboxChange = (checked: boolean) => {
@@ -66,7 +81,7 @@ const ApplicationModal: React.FC<ApplicationModalProps> = ({
       return;
     }
 
-    if (!fileName) {
+    if (!resumeFile) {
       toast.error("Please upload your resume (PDF/DOCX).");
       return;
     }
@@ -74,14 +89,33 @@ const ApplicationModal: React.FC<ApplicationModalProps> = ({
     setIsSubmitting(true);
 
     try {
-      // Simulate API submit latency
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const payload = new FormData();
+      if (jobId !== null && jobId !== undefined) {
+        payload.append("career_job_id", String(jobId));
+      }
+      payload.append("applied_role_title", jobTitle);
+      payload.append("name", formData.name.trim());
+      payload.append("email", formData.email.trim());
+      payload.append("phone", formData.phone.trim());
+      if (formData.portfolio.trim()) {
+        payload.append("portfolio", formData.portfolio.trim());
+      }
+      if (formData.salary.trim()) {
+        payload.append("salary", formData.salary.trim());
+      }
+      payload.append("resume", resumeFile);
+      if (formData.coverLetter.trim()) {
+        payload.append("cover_letter", formData.coverLetter.trim());
+      }
+      payload.append("agreed", "1");
+
+      const response = await careerService.submitApplication(payload);
 
       toast.success(
-        `Thank you, ${formData.name}! Your application for the "${jobTitle}" position has been submitted successfully.`
+        response?.message ||
+          `Thank you, ${formData.name}! Your application for "${jobTitle}" has been submitted successfully.`
       );
-      
-      // Reset form
+
       setFormData({
         name: "",
         email: "",
@@ -91,12 +125,17 @@ const ApplicationModal: React.FC<ApplicationModalProps> = ({
         coverLetter: "",
         agreed: false,
       });
-      setFileName("");
-      
+      setResumeFile(null);
       onClose();
     } catch (error) {
-      console.error(error);
-      toast.error("Something went wrong. Please try again.");
+      if (error instanceof ApiError) {
+        const firstValidationError = error.errors
+          ? Object.values(error.errors)[0]?.[0]
+          : null;
+        toast.error(firstValidationError || error.message);
+      } else {
+        toast.error("Something went wrong. Please try again.");
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -210,10 +249,10 @@ const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
               <Upload className="h-8 w-8 text-primary/60 group-hover:text-primary mb-2 transition-colors duration-300" />
-              {fileName ? (
+              {resumeFile ? (
                 <div className="flex items-center gap-1 text-primary font-semibold text-sm">
                   <Paperclip className="h-4 w-4" />
-                  <span>{fileName}</span>
+                  <span>{resumeFile.name}</span>
                 </div>
               ) : (
                 <span className="text-xs darkLight-text-color/70 text-center font-medium">
