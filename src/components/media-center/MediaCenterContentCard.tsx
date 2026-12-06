@@ -30,7 +30,7 @@ const MediaCenterContentCard: React.FC<MediaCenterContentCardProps> = ({ newslet
         <div className="p-4 md:p-6 relative h-full pb-8">
             <div className="relative overflow-hidden w-full h-[300px] md:h-[400px] rounded-lg border border-white/40 shadow-xl group-hover:shadow-2xl transition-shadow duration-300">
               <Image
-                  src={newsletter.coverImage || "/placeholder.svg"}
+                  src={newsletter.coverImage || "/assets/images/placeholder.png"}
                   alt={newsletter.title}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-110"

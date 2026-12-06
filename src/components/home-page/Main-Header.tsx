@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import NavMenuItem from './Nav-Menu-Item'
 import MobileNavMenu from './Mobile-Nav-menu'
+import ModeToggle from '../ModeToggle'
 import { useSettings } from '@/providers/SettingsProvider'
 
 const MainHeader = () => {
@@ -13,16 +14,17 @@ const MainHeader = () => {
 
   return (
     <>
-    <div className="container mx-auto py-1 relative opacity-100">
+    <div className="container mx-auto py-2.5 lg:py-3 relative opacity-100">
       <div className="flex justify-between items-center">
         {/* Logo */}
         <div className="w-1/2 lg:w-[25%]">
-          <Link href="/"  className="inline-block">
+          <Link href="/" className="inline-flex items-center">
             <Image
               src={settings?.logo_settings.site_logo || "/assets/images/Web-Logo.png"}
-              width={200}
-              height={50}
+              width={160}
+              height={58}
               alt={settings?.general_settings.site_name || "logo"}
+              className="h-10 sm:h-11 lg:h-12 w-auto object-contain"
             />
           </Link>
         </div>
@@ -31,17 +33,21 @@ const MainHeader = () => {
         <NavMenuItem />
 
         {/* Hamburger Mobile Menu Button */}
-        <div className="lg:hidden">
-          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-primary cursor-pointer">
-            {isMobileMenuOpen ? <X size={28} /> : <AlignRight size={28} />}
+        <div className="flex items-center gap-2 lg:hidden">
+          <ModeToggle />
+          <button
+            type="button"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-2 rounded-lg text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+          >
+            {isMobileMenuOpen ? <X size={26} /> : <AlignRight size={26} />}
           </button>
         </div>
       </div>
     </div>
     {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <MobileNavMenu onMobileMenuToggle={setIsMobileMenuOpen} isMobileMenuOpen={isMobileMenuOpen} />
-      )}
+    <MobileNavMenu onMobileMenuToggle={setIsMobileMenuOpen} isMobileMenuOpen={isMobileMenuOpen} />
     </>
   )
 }

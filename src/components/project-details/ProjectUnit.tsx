@@ -25,7 +25,7 @@ const getUnitImages = (unit: ApiProjectUnit): string[] => {
     unit.thumbnail,
     unit.image,
     ...(unit.image_gallery || [])
-  ].filter((url): url is string => !!url && !url.includes("avatar-demo.png"));
+  ].filter((url): url is string => !!url && !url.includes("avatar-demo.png") && !url.includes("placeholder.png"));
 
   // Fallback to whichever is available if empty
   if (urls.length === 0 && (unit.thumbnail || unit.image)) {

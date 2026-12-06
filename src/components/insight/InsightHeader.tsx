@@ -1,36 +1,56 @@
-import { Calendar } from 'lucide-react'
+import { Calendar, Eye, Tag } from 'lucide-react';
 
 interface InsightHeaderProps {
-    title: string;
-    date: string;
-    shortDescription: string;
+  date: string;
+  shortDescription?: string;
+  tags?: string;
+  views?: number;
 }
 
-const InsightHeader: React.FC<InsightHeaderProps> = ({ title, date, shortDescription }) => {
+const InsightHeader: React.FC<InsightHeaderProps> = ({
+  date,
+  shortDescription,
+  tags,
+  views,
+}) => {
   const formattedDate = new Date(date).toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'long',
-    year: 'numeric'
+    year: 'numeric',
   });
+
+  const primaryTag = tags?.split(',')[0]?.trim();
 
   return (
     <div className="mb-8">
-        <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance text-primary">
-            {title}
-        </h2>
-
-        <div className="flex items-center gap-4 text-muted-foreground mb-6">
-            <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4" />
-            <span className="darkLight-text-color">{formattedDate}</span>
-            </div>
+      <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-5">
+        <div className="flex items-center gap-2">
+          <Calendar className="w-4 h-4 text-primary" />
+          <span className="darkLight-text-color font-medium">{formattedDate}</span>
         </div>
 
-        <p className="text-base md:text-lg darkLight-text-color font-medium leading-relaxed italic border-l-4 border-primary pl-4">
-            {shortDescription}
-        </p>
-    </div>
-  )
-}
+        {primaryTag && (
+          <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-primary/15 text-primary text-xs font-bold uppercase tracking-wider">
+            <Tag className="w-3 h-3" />
+            <span>{primaryTag}</span>
+          </div>
+        )}
 
-export default InsightHeader
+        {views !== undefined && (
+          <div className="flex items-center gap-1.5 text-xs darkLight-text-color/75">
+            <Eye className="w-3.5 h-3.5 text-primary" />
+            <span>{views.toLocaleString()} views</span>
+          </div>
+        )}
+      </div>
+
+      {shortDescription && (
+        <p className="text-base md:text-lg darkLight-text-color font-medium leading-relaxed italic border-l-4 border-primary pl-4">
+          {shortDescription}
+        </p>
+      )}
+    </div>
+  );
+};
+
+export default InsightHeader;

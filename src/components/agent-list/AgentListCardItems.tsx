@@ -26,7 +26,7 @@ const AgentListCardItems: React.FC<AgentItemsProps> = ({agent}) => {
                 <div className="flex items-start gap-4">
                   <div className="relative w-24 h-24 flex-shrink-0">
                     <Image
-                      src={agent.avatar || "/placeholder.svg"}
+                      src={agent.avatar || "/assets/images/placeholder.png"}
                       alt={agent.name}
                       width={96}
                       height={96}

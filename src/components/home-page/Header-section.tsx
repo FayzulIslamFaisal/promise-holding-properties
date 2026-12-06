@@ -23,12 +23,12 @@ const HeaderSection = () => {
 
   return (
     <header
-      className={`z-50 px-4 transition-all duration-300 ease-in-out bg-[var(--brand-dark)] border-primary/40 border-b ${isScrolled
-        ? "shadow-xl fixed top-0 left-0 right-0 bg-[var(--brand-dark)]/70 backdrop-blur-lg backdrop-saturate-150"
-        : "shadow-lg relative bg-[color:var(--brand-dark)]"
+      className={`sticky top-0 z-50 px-4 border-primary/40 border-b transition-colors duration-300 ${isScrolled
+        ? "shadow-xl bg-[var(--brand-dark)]/85 backdrop-blur-lg backdrop-saturate-150"
+        : "shadow-lg bg-[var(--brand-dark)]"
       }`}
     >
-      <div className={`transition-all duration-300 ease-in-out opacity-100 ${isScrolled ? "py-0" : "py-0"}`}>
+      <div className="py-0">
         <MainHeader />
       </div>
     </header>

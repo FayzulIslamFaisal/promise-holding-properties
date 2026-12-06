@@ -29,7 +29,7 @@ const RelatedProjectCard: React.FC<RelatedProjectCardProps> = ({ relatedProject 
             className="relative overflow-hidden w-full h-[300px] md:h-[400px] rounded-lg border border-white/40 shadow-xl group-hover:shadow-2xl transition-shadow duration-300"
             >
             <Image
-                src={relatedProject.coverImage || "/placeholder.svg"}
+                src={relatedProject.coverImage || "/assets/images/placeholder.png"}
                 alt={relatedProject.title}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-110"
