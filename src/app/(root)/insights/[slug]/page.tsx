@@ -1,5 +1,6 @@
 import InsightWrapper from "@/components/insight/InsightWrapper";
-import { blogService } from "@/services";
+import { blogService, projectService } from "@/services";
+import type { Project } from "@/types/api";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -37,15 +38,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 const InsightPage = async ({ params }: PageProps) => {
   const { slug } = await params;
-  
+
   try {
-    const response = await blogService.getBlogBySlug(slug);
-    
-    if (!response || response.status !== "success") {
+    const [blogResult, projectsResult] = await Promise.allSettled([
+      blogService.getBlogBySlug(slug),
+      projectService.getProjects(),
+    ]);
+
+    if (blogResult.status !== "fulfilled" || !blogResult.value || blogResult.value.status !== "success") {
       return notFound();
     }
 
-    return <InsightWrapper blog={response.data} />;
+    const relatedProjects: Project[] =
+      projectsResult.status === "fulfilled" && projectsResult.value?.status === "success"
+        ? (projectsResult.value.data || []).slice(0, 4)
+        : [];
+
+    return <InsightWrapper blog={blogResult.value.data} relatedProjects={relatedProjects} />;
   } catch (error) {
     console.error("Error loading blog details:", error);
     return notFound();
