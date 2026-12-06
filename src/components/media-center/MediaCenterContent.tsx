@@ -3,10 +3,10 @@ import { InsightCard } from '@/components/home-page/InsightCard';
 import { Blog } from '@/types/api';
 
 interface MediaCenterContentProps {
-  blogs: Blog[];
+  blogs?: Blog[];
 }
 
-const MediaCenterContent: React.FC<MediaCenterContentProps> = ({ blogs }) => {
+const MediaCenterContent: React.FC<MediaCenterContentProps> = ({ blogs = [] }) => {
   return (
     <section className="px-4 dark:bg-[var(--bg-body)] bg-white">
       <div className="container mx-auto">
