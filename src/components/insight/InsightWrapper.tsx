@@ -114,7 +114,7 @@ const InsightWrapper: React.FC<InsightWrapperProps> = ({ blog, relatedProjects =
               />
 
               <div
-                className="prose prose-lg dark:prose-invert max-w-none darkLight-text-color mt-6 space-y-4 text-justify"
+                className="prose prose-lg dark:prose-invert max-w-none darkLight-text-color mt-6 space-y-4 text-left"
                 dangerouslySetInnerHTML={{ __html: processedHtml }}
               />
             </article>

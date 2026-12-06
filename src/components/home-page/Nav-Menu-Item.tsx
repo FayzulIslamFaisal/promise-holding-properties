@@ -3,20 +3,11 @@ import ModeToggle from "../ModeToggle";
 import { usePathname } from "next/navigation";
 import { Calendar } from "lucide-react";
 import { useSiteVisitModal } from "@/providers/SiteVisitProvider";
+import { navLinks } from "@/data/navLinks";
 
 const NavMenuItem = () => {
   const pathname = usePathname();
   const { openSiteVisitModal } = useSiteVisitModal();
-
-  const navLinks = [
-    { id: 1, path: '/project', label: 'Projects' },
-    { id: 2, path: '/landowner', label: 'Landowner' },
-    { id: 3, path: '/services', label: 'Services' },
-    { id: 4, path: '/insights', label: 'Insights' },
-    { id: 5, path: '/about', label: 'About' },
-    { id: 6, path: '/career', label: 'Career' },
-    { id: 7, path: '/contact', label: 'Contact' },
-  ];
   return (
     <div className="hidden lg:flex w-[75%] items-center justify-between">
       <nav className="flex items-center gap-6 xl:gap-8">
