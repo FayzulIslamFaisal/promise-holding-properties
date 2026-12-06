@@ -55,6 +55,7 @@ const FooterWidgetArea = () => {
     const quickLinks: QuickLink[] = [
       { id: 2, title: "Our Services", path: "/services" },
       { id: 3, title: "About Us", path: "/about" },
+      { id: 7, title: "Insights", path: "/insights" },
       { id: 6, title: "Careers", path: "/career" },
       { id: 4, title: "Contact Us", path: "/contact" },
       { id: 5, title: "Review Us on Google", path: GOOGLE_REVIEW_URL },

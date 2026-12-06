@@ -9,11 +9,11 @@ const NavMenuItem = () => {
   const { openSiteVisitModal } = useSiteVisitModal();
 
   const navLinks = [
-    { id: 1, path: '/', label: 'Home' },
-    { id: 2, path: '/about', label: 'About' },
-    { id: 3, path: '/project', label: 'Projects' },
-    { id: 4, path: '/landowner', label: 'Landowner' },
-    { id: 5, path: '/services', label: 'Services' },
+    { id: 1, path: '/about', label: 'About' },
+    { id: 2, path: '/project', label: 'Projects' },
+    { id: 3, path: '/landowner', label: 'Landowner' },
+    { id: 4, path: '/services', label: 'Services' },
+    { id: 5, path: '/insights', label: 'Insights' },
     { id: 6, path: '/career', label: 'Career' },
     { id: 7, path: '/contact', label: 'Contact' },
   ];
