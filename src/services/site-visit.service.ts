@@ -7,8 +7,7 @@ import type {
   Project,
 } from "@/types/api";
 
-const SITE_VISIT_API_BASE =
-  process.env.NEXT_PUBLIC_SITE_VISIT_API_URL || "https://dev.promiseassets.com/api";
+const SITE_VISIT_API_BASE = process.env.NEXT_PUBLIC_SITE_VISIT_API_URL || undefined;
 
 export const siteVisitService = {
   /**
