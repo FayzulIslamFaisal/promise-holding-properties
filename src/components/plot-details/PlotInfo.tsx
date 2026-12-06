@@ -32,7 +32,7 @@ interface PropertyDetail {
 const DETAILS_CHAR_LIMIT = 250;
 
 const isValidImageUrl = (url?: string | null): url is string =>
-  Boolean(url && !url.includes("avatar-demo.png"));
+  Boolean(url && !url.includes("avatar-demo.png") && !url.includes("placeholder.png"));
 
 const stripHtmlTags = (html: string): string =>
   html
@@ -68,7 +68,7 @@ const PlotInfo = ({ plot, building }: PlotInfoProps) => {
     building?.future_image ||
     building?.banner_image ||
     plot.image ||
-    "/placeholder.svg";
+    "/assets/images/placeholder.png";
 
   const displayAlt = building?.building_name || plot.name;
 

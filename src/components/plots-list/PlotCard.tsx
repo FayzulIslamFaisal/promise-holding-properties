@@ -53,7 +53,7 @@ const PlotCard = ({ plot, projectSlug, className }: PlotCardProps) => {
         {/* Background Image */}
         <div className="absolute inset-0 w-full h-full">
           <NextImage
-            src={plot.image || "/placeholder.svg"}
+            src={plot.image || "/assets/images/placeholder.png"}
             alt={plot.name}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-105"

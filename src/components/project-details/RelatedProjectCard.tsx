@@ -44,7 +44,7 @@ const RelatedProjectCard = ({ project }: ProjectCardProps) => {
         {/* Background Image */}
         <div className="absolute inset-0 w-full h-full">
           <Image
-            src={project.image || "/placeholder.svg"}
+            src={project.image || "/assets/images/placeholder.png"}
             alt={project.title}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-110"

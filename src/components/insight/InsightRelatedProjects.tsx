@@ -46,7 +46,7 @@ const InsightRelatedProjects: React.FC<InsightRelatedProjectsProps> = ({ project
             >
               <div className="relative w-20 h-24 shrink-0 rounded-lg overflow-hidden bg-black/10">
                 <Image
-                  src={project.thumbnail || project.image || "/placeholder.svg"}
+                  src={project.thumbnail || project.image || "/assets/images/placeholder.png"}
                   alt={project.name}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
