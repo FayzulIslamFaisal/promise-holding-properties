@@ -14,11 +14,11 @@ interface MobileNavMenuProps {
 const MobileNavMenu = ({ onMobileMenuToggle, isMobileMenuOpen }: MobileNavMenuProps) => {
   const { openSiteVisitModal } = useSiteVisitModal();
   const navLinks = [
-    { id: 1, path: '/about', label: 'About Us' },
-    { id: 2, path: '/project', label: 'Projects' },
-    { id: 3, path: '/landowner', label: 'Landowner' },
-    { id: 4, path: '/services', label: 'Services' },
-    { id: 5, path: '/insights', label: 'Insights' },
+    { id: 1, path: '/project', label: 'Projects' },
+    { id: 2, path: '/landowner', label: 'Landowner' },
+    { id: 3, path: '/services', label: 'Services' },
+    { id: 4, path: '/insights', label: 'Insights' },
+    { id: 5, path: '/about', label: 'About Us' },
     { id: 6, path: '/career', label: 'Career' },
     { id: 7, path: '/contact', label: 'Contact' },
   ];

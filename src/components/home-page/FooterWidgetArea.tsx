@@ -53,35 +53,18 @@ const FooterWidgetArea = () => {
       }
     };
     const quickLinks: QuickLink[] = [
-      { id: 2, title: "Our Services", path: "/services" },
-      { id: 3, title: "About Us", path: "/about" },
-      { id: 7, title: "Insights", path: "/insights" },
-      { id: 6, title: "Careers", path: "/career" },
-      { id: 4, title: "Contact Us", path: "/contact" },
+      { id: 1, title: "Projects", path: "/project" },
+      { id: 2, title: "Landowner", path: "/landowner" },
+      { id: 3, title: "Our Services", path: "/services" },
+      { id: 4, title: "Insights", path: "/insights" },
       { id: 5, title: "Review Us on Google", path: GOOGLE_REVIEW_URL },
     ],
     companyLinks: CompanyLink[] = [
-       { 
-        id: 1,
-        title: "Privacy Policy", 
-        path: "/privacy-policy" 
-      },
-      { 
-        id: 2,
-        title: "terms & conditions", 
-        path: "/terms-conditions" 
-      },
-      { 
-        id: 3,
-        title: "Property For Buy", 
-        path: "/project" 
-      },
-      { 
-        id: 4,
-        title: "Our Agents", 
-        // path: "/agent-list" 
-        path: "#" 
-      },
+      { id: 1, title: "About Us", path: "/about" },
+      { id: 2, title: "Careers", path: "/career" },
+      { id: 3, title: "Contact Us", path: "/contact" },
+      { id: 4, title: "Privacy Policy", path: "/privacy-policy" },
+      { id: 5, title: "Terms & Conditions", path: "/terms-conditions" },
     ]
 
   return (
