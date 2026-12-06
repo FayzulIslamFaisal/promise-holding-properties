@@ -3,10 +3,10 @@ import MediaCenterContent from "./MediaCenterContent";
 import type { Blog } from "@/types/api";
 
 interface MediaCenterWrapperProps {
-  blogs: Blog[];
+  blogs?: Blog[];
 }
 
-const MediaCenterWrapper: React.FC<MediaCenterWrapperProps> = ({ blogs }) => {
+const MediaCenterWrapper: React.FC<MediaCenterWrapperProps> = ({ blogs = [] }) => {
   return (
     <>
       <SecondaryBanner
