@@ -1,4 +1,7 @@
+"use client";
+
 // components/plot-details/PlotInfo.tsx
+import { useState } from "react";
 import {
   MapPin,
   Building2,
@@ -6,7 +9,9 @@ import {
   Layers3,
   Compass,
   ArrowLeftRight,
-  Activity
+  Activity,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import Image from "next/image";
@@ -24,7 +29,54 @@ interface PropertyDetail {
   value: string;
 }
 
+const DETAILS_CHAR_LIMIT = 250;
+
+const isValidImageUrl = (url?: string | null): url is string =>
+  Boolean(url && !url.includes("avatar-demo.png"));
+
+const stripHtmlTags = (html: string): string =>
+  html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&rsquo;|&#39;|&apos;/gi, "'")
+    .replace(/&lsquo;/gi, "'")
+    .replace(/&ldquo;|&rdquo;|&quot;/gi, '"')
+    .replace(/&ndash;/gi, "-")
+    .replace(/&mdash;/gi, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const truncateText = (text: string, limit: number): string => {
+  if (text.length <= limit) return text;
+  const sliced = text.slice(0, limit);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (lastSpace > 0 ? sliced.slice(0, lastSpace) : sliced).trimEnd() + "...";
+};
+
 const PlotInfo = ({ plot, building }: PlotInfoProps) => {
+  const [isDetailsExpanded, setIsDetailsExpanded] = useState(false);
+
+  const buildingImageCandidates = [
+    building?.future_image,
+    building?.banner_image,
+    building?.building_gallery?.[0]?.image,
+  ];
+
+  const displayImage =
+    buildingImageCandidates.find(isValidImageUrl) ||
+    building?.future_image ||
+    building?.banner_image ||
+    plot.image ||
+    "/placeholder.svg";
+
+  const displayAlt = building?.building_name || plot.name;
+
+  const plainDetails = building?.details ? stripHtmlTags(building.details) : "";
+  const shouldTruncateDetails = plainDetails.length > DETAILS_CHAR_LIMIT;
+  const truncatedDetails = shouldTruncateDetails
+    ? truncateText(plainDetails, DETAILS_CHAR_LIMIT)
+    : plainDetails;
 
   const propertyDetails: PropertyDetail[] = [];
 
@@ -122,8 +174,8 @@ const PlotInfo = ({ plot, building }: PlotInfoProps) => {
             <div className="absolute inset-0 rounded-xl bg-[var(--brand-dark)]/20  group-hover:bg-[var(--brand-dark)]/10 dark:bg-primary/20  dark:group-hover:bg-primary/10 transition-opacity duration-700 z-1" />
             <div className="relative w-full h-full group-hover:scale-110 transition-transform duration-700 rounded-xl">
               <Image
-                src={plot.image}
-                alt={plot.name}
+                src={displayImage}
+                alt={displayAlt}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-110 rounded-xl "
               />
@@ -144,11 +196,31 @@ const PlotInfo = ({ plot, building }: PlotInfoProps) => {
                   </p>
                 )}
                 {building?.details && (
-                  <div className="pt-2">
-                    <div 
-                      className="prose dark:prose-invert max-w-none text-sm text-black dark:text-white leading-relaxed [&_*]:!text-black dark:[&_*]:!text-white [&_strong]:!text-primary dark:[&_strong]:!text-primary [&_a]:!text-primary dark:[&_a]:!text-primary"
-                      dangerouslySetInnerHTML={{ __html: building.details }}
-                    />
+                  <div className="pt-2 space-y-2">
+                    {shouldTruncateDetails && !isDetailsExpanded ? (
+                      <p className="text-sm text-black dark:text-white leading-relaxed">
+                        {truncatedDetails}
+                      </p>
+                    ) : (
+                      <div
+                        className="prose dark:prose-invert max-w-none text-sm text-black dark:text-white leading-relaxed [&_*]:!text-black dark:[&_*]:!text-white [&_strong]:!text-primary dark:[&_strong]:!text-primary [&_a]:!text-primary dark:[&_a]:!text-primary"
+                        dangerouslySetInnerHTML={{ __html: building.details }}
+                      />
+                    )}
+                    {shouldTruncateDetails && (
+                      <button
+                        type="button"
+                        onClick={() => setIsDetailsExpanded((prev) => !prev)}
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline cursor-pointer"
+                      >
+                        <span>{isDetailsExpanded ? "Show Less" : "Read More"}</span>
+                        {isDetailsExpanded ? (
+                          <ChevronUp className="w-4 h-4" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4" />
+                        )}
+                      </button>
+                    )}
                   </div>
                 )}
                 {plot.location && (

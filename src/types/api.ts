@@ -483,3 +483,43 @@ export interface BookSiteVisitResponse {
   message: string;
   data?: unknown;
 }
+
+// ---------------------------------------------------------------------------
+// Careers
+// ---------------------------------------------------------------------------
+export interface CareerJob {
+  id: number;
+  title: string;
+  slug: string;
+  department: string;
+  job_type: string;
+  location: string;
+  experience: string;
+  salary_range?: string | null;
+  vacancies?: number;
+  deadline?: string | null;
+  description: string;
+  responsibilities: string[];
+  requirements: string[];
+  sort_order?: number;
+  created_at?: string;
+}
+
+export interface CareerJobsResponse {
+  jobs: CareerJob[];
+  departments: string[];
+  job_types: string[];
+}
+
+export interface CareerSearchParams {
+  department?: string;
+  type?: string;
+  search?: string;
+}
+
+export interface CareerApplicationResponse {
+  id: number;
+  applied_role_title: string;
+  status: string;
+  created_at: string;
+}
