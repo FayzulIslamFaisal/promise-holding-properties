@@ -56,7 +56,7 @@ const InsightTableOfContents: React.FC<InsightTableOfContentsProps> = ({ items }
   if (items.length === 0) return null;
 
   return (
-    <aside className="lg:sticky lg:top-28">
+    <aside>
       <div className="rounded-2xl border border-primary/20 bg-white dark:bg-[var(--brand-dark)] shadow-lg overflow-hidden">
         {/* Header / Mobile toggle */}
         <button

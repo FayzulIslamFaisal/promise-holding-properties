@@ -28,7 +28,7 @@ const InsightRelatedProjects: React.FC<InsightRelatedProjectsProps> = ({ project
   if (!projects || projects.length === 0) return null;
 
   return (
-    <aside className="lg:sticky lg:top-28">
+    <aside>
       <div className="rounded-2xl border border-primary/20 bg-white dark:bg-[var(--brand-dark)] shadow-lg overflow-hidden">
         <div className="flex items-center justify-between p-4 border-b border-primary/15 bg-primary/5">
           <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[var(--brand-dark)] dark:text-white">
@@ -37,7 +37,7 @@ const InsightRelatedProjects: React.FC<InsightRelatedProjectsProps> = ({ project
           </h3>
         </div>
 
-        <div className="p-3 space-y-3">
+        <div className="p-3 space-y-3 max-h-[calc(100vh-11rem)] overflow-y-auto">
           {projects.map((project) => (
             <Link
               key={project.id}

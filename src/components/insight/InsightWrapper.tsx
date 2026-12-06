@@ -95,11 +95,11 @@ const InsightWrapper: React.FC<InsightWrapperProps> = ({ blog, relatedProjects =
       />
 
       <section className="px-4">
-        <div className="container max-w-7xl mx-auto sectionSpaceBorder">
+        <div className="container mx-auto sectionSpaceBorder">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Sidebar: Table of Contents */}
             {hasToc && (
-              <div className="lg:col-span-3 order-1">
+              <div className="lg:col-span-3 order-1 lg:sticky lg:top-24">
                 <InsightTableOfContents items={tocItems} />
               </div>
             )}
@@ -121,7 +121,7 @@ const InsightWrapper: React.FC<InsightWrapperProps> = ({ blog, relatedProjects =
 
             {/* Right Sidebar: Related Projects */}
             {hasRelatedProjects && (
-              <div className="lg:col-span-3 order-3">
+              <div className="lg:col-span-3 order-3 lg:sticky lg:top-24">
                 <InsightRelatedProjects projects={relatedProjects} />
               </div>
             )}
