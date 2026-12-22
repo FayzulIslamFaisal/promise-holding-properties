@@ -32,7 +32,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
   return (
     <Link href={`/project/${project.slug}`} className={`block w-full max-w-[380px] mx-auto ${className || ""}`}>
       <motion.div
-        className="relative aspect-[2/3] w-full overflow-hidden rounded-xl cursor-pointer group"
+        className="relative aspect-[2/3] w-full overflow-hidden rounded-xl cursor-pointer group/card"
         whileHover={{ scale: 1.02 }}
         transition={{ duration: 0.3, ease: "easeOut" }}
       >
@@ -42,12 +42,12 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
             src={project.thumbnail || project.image || "/assets/images/placeholder.png"}
             alt={project.name}
             fill
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
+            className="object-cover transition-transform duration-700 group-hover/card:scale-110"
           />
         </div>
         
-        {/* Primary Gradient Overlay from Bottom */}
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent transition-opacity duration-300 group-hover:from-primary/90 group-hover:via-primary/30" />
+        {/* Clean Bottom Gradient for Caption Readability */}
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,#081713d9_0%,#12201b4d_34%,transparent_56%)] transition-opacity duration-300" />
         
         {/* Content Overlay */}
         <div className="absolute inset-0 flex flex-col justify-between text-white">
@@ -61,7 +61,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
           </div>
           
           {/* Bottom: Project Info */}
-          <div className="space-y-4 p-6 transform transition-transform duration-300 group-hover:-translate-y-2">
+          <div className="space-y-4 p-6 transform transition-transform duration-300 group-hover/card:-translate-y-2">
             <div>
               <h3 className="text-white text-2xl font-bold leading-tight drop-shadow-sm mb-1">
                 {project.name}
@@ -73,7 +73,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
             </div>
 
             <Button 
-              className="w-full bg-white/10 text-white hover:bg-white/90 hover:!text-primary transition-all duration-300 rounded-lg font-bold tracking-wider group/btn shadow-lg border-0"
+              className="w-full bg-white/15 backdrop-blur-[2px] text-white hover:bg-white/95 hover:!text-primary transition-all duration-300 rounded-lg font-bold tracking-wider group/btn shadow-lg border border-white/25"
             >
               View Project Details
               <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -83,7 +83,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
         
         {/* Hover Shadow Effect */}
         <div
-          className="absolute inset-0 rounded-xl shadow-card-hover opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+          className="absolute inset-0 rounded-xl shadow-card-hover opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 pointer-events-none"
         />
       </motion.div>
     </Link>

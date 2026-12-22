@@ -136,7 +136,6 @@ const TestimonialSlider = ({ autoplay = false, titleAlign = "center", testimonia
                                         draggable={false}
                                         className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t dark:from-primary/60 from-[var(--brand-dark)]/60 via-transparent dark:via-transparent to-white/40 dark:to-white/40" />
                                     {isActive(index) && (
                                         <motion.div
                                             className="absolute inset-0 border-2 border-primary/50 rounded-2xl"

@@ -126,7 +126,7 @@ export default function SuperFlowSlider({ banners }: HeroSliderProps) {
                       src={slide.image}
                       alt={slide.title}
                       fill
-                      className="object-cover brightness-90 dark:brightness-75 transition-all duration-1000"
+                      className="object-cover transition-all duration-1000"
                       priority
                     />
                   </Link>
@@ -135,15 +135,14 @@ export default function SuperFlowSlider({ banners }: HeroSliderProps) {
                     src={slide.image}
                     alt={slide.title}
                     fill
-                    className="object-cover brightness-90 dark:brightness-75 transition-all duration-1000"
+                    className="object-cover transition-all duration-1000"
                     priority
                   />
                 )}
               </div>
 
-              {/* Enhanced Overlays */}
-              <div className="absolute inset-0 bg-primary/20 dark:opacity-0 transition-opacity duration-1000 z-2" />
-              <div className="absolute inset-0 opacity-0 dark:opacity-100 bg-gradient-to-b from-primary/20 via-black/40 to-black/95 transition-opacity duration-1000 z-2" />
+              {/* Clean subtle neutral overlay */}
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,#101a1b75,#18170f56,#101a1b75)] transition-opacity duration-1000 z-2" />
 
                {/* Text Content Overlay - Cinematic Centering */}
               {(slide.title || slide.short_description) && (

@@ -35,7 +35,7 @@ const PlotCard = ({ plot, projectSlug, className }: PlotCardProps) => {
     const rate = plot.pricePerSqft || plot.totalPrice;
     
     if (rate) {
-      return `${rate.toLocaleString()} BDT / sqft`;
+      return `${rate.toLocaleString()} BDT`;
     }
     return null;
   };
@@ -60,8 +60,8 @@ const PlotCard = ({ plot, projectSlug, className }: PlotCardProps) => {
           />
         </div>
         
-        {/* Dark Gradient Overlay for High Text Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 transition-opacity duration-300 group-hover:from-black/95 group-hover:via-black/50" />
+        {/* Clean Bottom Gradient for Caption Readability */}
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,#081713d9_0%,#12201b4d_34%,transparent_56%)] transition-opacity duration-300" />
         
         {/* Content Overlay - Everything INSIDE the Image */}
         <div className="absolute inset-0 flex flex-col justify-between text-white p-5 sm:p-6 z-10">

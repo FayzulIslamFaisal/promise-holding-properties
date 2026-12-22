@@ -66,8 +66,8 @@ export default function BuildingDrawingSlider({ project }: BuildingDrawingSlider
                   className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-110"
                 />
 
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent transition-opacity duration-300 group-hover:from-primary/90 group-hover:via-primary/30" />
+                {/* Clean Subtle Overlay */}
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,#101a1b55,#18170f38,#101a1b55)] transition-opacity duration-300" />
 
                 {/* Centered Title & Description */}
                 <div className="absolute inset-0 flex items-center justify-center text-center px-4">

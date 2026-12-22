@@ -3,6 +3,10 @@ import ProjectPlotsWrapper from "@/components/plots-list/ProjectPlotsWrapper";
 import { projectService } from "@/services";
 import { PlotDetail } from "@/data/dummyPlots";
 import { ProjectDetail, ApiPlot } from "@/types/api";
+import PromiseResortDetails, {
+  PROMISE_RESORT_METADATA,
+  PROMISE_RESORT_SLUG,
+} from "@/components/project-details/PromiseResortDetails";
 import { notFound } from "next/navigation";
 
 type Props = {
@@ -11,6 +15,10 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === PROMISE_RESORT_SLUG) {
+    return PROMISE_RESORT_METADATA;
+  }
+
   try {
     const res = await projectService.getProjectPlots(slug);
     const project = res.data;
@@ -42,6 +50,10 @@ const ProjectDetailsPage = async ({
   params: Promise<SlugProps['params']>
 }) => {
   const { slug } = await params;
+
+  if (slug === PROMISE_RESORT_SLUG) {
+    return <PromiseResortDetails />;
+  }
 
   let project: ProjectDetail | undefined;
   let plots: PlotDetail[] = [];

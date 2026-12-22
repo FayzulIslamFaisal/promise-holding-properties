@@ -40,7 +40,7 @@ const RelatedProjectCard: React.FC<RelatedProjectCardProps> = ({ relatedProject 
             >
                 {relatedProject.tags}
             </Badge>
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-dark)]/60 dark:from-primary/60 via-[var(--brand-dark)]/40  dark:via-[var(--brand-dark)]/40 to-white/10 dark:to-white/10 transition-opacity duration-500 group-hover:opacity-90" />
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#0817134d_0%,transparent_35%)] transition-opacity duration-500" />
             </div>
         </div>
 
