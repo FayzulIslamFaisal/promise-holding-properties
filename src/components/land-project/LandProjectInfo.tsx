@@ -73,7 +73,6 @@ const LandProjectInfo = ({ project }: ProjectInfoProps) => {
     <div className="flex flex-col gap-6">
           {/* Top Side - Image */}
           <div className="relative overflow-hidden rounded-xl group h-[300px] sm:h-[400px] w-full">
-            <div className="absolute inset-0 rounded-xl bg-[var(--brand-dark)]/20  group-hover:bg-[var(--brand-dark)]/10 dark:bg-primary/20  dark:group-hover:bg-primary/10 transition-opacity duration-700 z-1" />
             <div className="relative w-full h-full group-hover:scale-110 transition-transform duration-700 rounded-xl">
               <Image
                 src={project.project_image}

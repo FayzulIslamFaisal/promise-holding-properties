@@ -18,7 +18,7 @@ const PageBanner: React.FC<PageBannerProps> = ({
     <section className="sectionSpaceBorder pt-0">
       <div className="relative h-[calc(100vh-200px)] md:h-[calc(100vh-200px)]">
         <Image src={imageSrc} alt={title} fill className="object-cover" />
-        <div className="absolute inset-0 bg-[var(--brand-dark)]/20 backdrop-filter dark:bg-primary/20 z-1" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#101a1b75,#18170f56,#101a1b75)] z-1" />
         <div className="absolute inset-0 z-2 flex items-center justify-center text-center">
           <div className="max-w-full px-4 md:max-w-4xl mx-auto">
             <h1 className="bannerText">{title}</h1>

@@ -13,7 +13,7 @@ const NotFound = () => {
         className="object-cover"
         priority
       />
-      <div className="absolute inset-0 z-1 dark:bg-[var(--brand-dark)]/40 bg-primary/20 backdrop-blur-sm" />
+      <div className="absolute inset-0 z-1 bg-[linear-gradient(90deg,#101a1b75,#18170f56,#101a1b75)]" />
 
       {/* Overlay content */}
       <div className="absolute inset-0 z-2 flex flex-col items-center justify-center text-center px-4">

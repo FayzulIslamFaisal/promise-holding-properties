@@ -23,15 +23,13 @@ const SecondaryBanner: React.FC<SecondaryBannerProps> = ({
             src={imageSrc}
             alt={title}
             fill
-            className="object-cover blur-[1px] brightness-100 dark:brightness-75"
+            className="object-cover object-center"
             priority
           />
         </div>
         
-        {/* Light Mode Overlay - Custom Accent (Brand) Color */}
-        <div className="absolute inset-0 bg-primary/35 dark:opacity-0 transition-opacity duration-500" />
-        {/* Dark Mode Overlay - Elegant Dark Gradient with Brand Accent Influence */}
-        <div className="absolute inset-0 opacity-0 dark:opacity-100 bg-gradient-to-b from-primary/40 via-black/50 to-black/95 transition-opacity duration-500" />
+        {/* Clean subtle neutral overlay for crisp image & readable text */}
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#101a1b75,#18170f56,#101a1b75)]" />
 
 
         {/* Content - Centered Text with Premium Typography & Optional Badge */}

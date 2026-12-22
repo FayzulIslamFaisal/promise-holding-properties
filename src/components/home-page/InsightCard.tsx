@@ -39,7 +39,7 @@ export const InsightCard: React.FC<InsightCardProps> = ({
           fill
           className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-dark)]/60 dark:from-primary/60 via-[var(--brand-dark)]/40  dark:via-[var(--brand-dark)]/40 to-white/10 dark:to-white/10 transition-opacity duration-500 group-hover:opacity-90" />
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,#081713d9_0%,#12201b4d_34%,transparent_56%)] transition-opacity duration-500" />
       </div>
 
       {/* Overlay content */}

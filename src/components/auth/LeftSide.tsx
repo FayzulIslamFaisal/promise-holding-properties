@@ -5,7 +5,7 @@ import Image from "next/image"
 export default function LeftSide() {
   return (
     <div className="hidden lg:flex lg:w-1/2 relative">
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-dark)]/20 via-[var(--brand-dark)]/60 to-[var(--brand-dark)]/40 z-1" />
+      <div className="absolute inset-0 bg-[linear-gradient(0deg,#081713cc_0%,#12201b33_38%,transparent_65%)] z-1" />
       <div className="relative w-full h-full">
         <Image
           src="/assets/images/slider/banner10.png"

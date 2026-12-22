@@ -97,7 +97,7 @@ const ProjectTabViewsClient = ({
         <TabsContent value={activeTab} className="mt-8">
           {filteredProjects.length > 0 ? (
             viewType === 'swiper' ? (
-              <div className="w-full relative group">
+              <div className="w-full relative">
                 <Swiper
                   slidesPerView={1}
                   spaceBetween={10}

@@ -38,7 +38,6 @@ const MediaCenterContentCard: React.FC<MediaCenterContentCardProps> = ({ newslet
               <Badge className="absolute top-4 left-4 text-xs font-medium px-3 py-1 rounded-2xl bg-primary dark:bg-[var(--brand-dark)] text-white shadow-lg group-hover:shadow-xl transition-shadow duration-300">
                   {newsletter.tags}
               </Badge>
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-dark)]/60 dark:from-primary/60 via-[var(--brand-dark)]/40  dark:via-[var(--brand-dark)]/40 to-white/10 dark:to-white/10 transition-opacity duration-500 group-hover:opacity-90" ></div>
             </div>
             <div className="pt-4 pb-6">
               <h3 className="darkLight-text-color text-lg font-semibold mb-3 leading-tight">

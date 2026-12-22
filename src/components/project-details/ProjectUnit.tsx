@@ -85,7 +85,7 @@ const ProjectUnit = ({ project }: ProjectUnitProps) => {
                 fill
                 className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent transition-opacity duration-300 group-hover:from-primary/90 group-hover:via-primary/30">
+              <div className="absolute inset-0 bg-[linear-gradient(0deg,#081713d9_0%,#12201b4d_34%,transparent_56%)] transition-opacity duration-300">
                 <div className="absolute bottom-4 left-4 right-4 z-0 p-2 flex flex-col gap-1 transform transition-transform duration-300 group-hover:-translate-y-2">
                   <h3 className="text-white text-xl md:text-2xl font-bold drop-shadow-sm">{item.name}</h3>
                   <div className="flex justify-between items-center mt-1">

@@ -51,8 +51,8 @@ const RelatedProjectCard = ({ project }: ProjectCardProps) => {
           />
         </div>
 
-        {/* Primary Gradient Overlay from Bottom */}
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent transition-opacity duration-300 group-hover:from-primary/90 group-hover:via-primary/30" />
+        {/* Clean Bottom Gradient for Caption Readability */}
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,#081713d9_0%,#12201b4d_34%,transparent_56%)] transition-opacity duration-300" />
 
         {/* Content Overlay */}
         <div className="absolute inset-0 flex flex-col justify-between text-white">

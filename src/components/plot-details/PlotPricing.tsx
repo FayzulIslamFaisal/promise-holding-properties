@@ -64,7 +64,7 @@ const PlotPricing = ({ pricePerSqft, defaultAreaSqft }: PlotPricingProps) => {
                 <div className="space-y-4">
                   <div className="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800">
                     <span className="text-sm md:text-base text-gray-500 dark:text-gray-400 font-medium">Base Rate</span>
-                    <span className="text-base md:text-lg font-bold dark:text-white text-[var(--brand-dark)]">{pricePerSqft.toLocaleString()} BDT / sqft</span>
+                    <span className="text-base md:text-lg font-bold dark:text-white text-[var(--brand-dark)]">{pricePerSqft.toLocaleString()} BDT</span>
                   </div>
 
                   <div className="flex justify-between items-center pb-3 border-b border-gray-100 dark:border-gray-800">

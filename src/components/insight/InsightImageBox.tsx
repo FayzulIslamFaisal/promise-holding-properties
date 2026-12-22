@@ -12,7 +12,6 @@ const InsightImageBox = () => {
                 fill
                 className="object-cover rounded-lg transition-transform duration-300 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-dark)]/60 dark:from-primary/60 via-[var(--brand-dark)]/40  dark:via-[var(--brand-dark)]/40 to-white/10 dark:to-white/10 transition-opacity duration-500 group-hover:opacity-90" />
         </div>
     </Card>
   )
