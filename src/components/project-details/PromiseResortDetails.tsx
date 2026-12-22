@@ -107,9 +107,9 @@ const PromiseResortDetails = () => {
       </section>
 
       {/* Main Resort Overview */}
-      <section className="bg-white py-[30px] pb-10 text-[#202323] transition-colors dark:bg-[#161a18] dark:text-[#f0efeb] md:py-[54px] md:pb-[62px]">
-        <div className="mx-auto grid max-w-[1232px] grid-cols-1 items-center gap-[25px] px-[18px] md:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] md:gap-[27px] md:px-8 lg:gap-[46px]">
-          <figure className="relative m-0 aspect-[1.18] overflow-hidden rounded-[12px] bg-[#283b38] shadow-[0_15px_36px_rgba(27,40,28,0.125)] isolate md:aspect-auto md:min-h-[470px] lg:min-h-[492px]">
+      <section className="bg-white px-4 py-[30px] pb-10 text-[#202323] transition-colors dark:bg-[#161a18] dark:text-[#f0efeb] md:py-[54px] md:pb-[62px]">
+        <div className="container mx-auto grid grid-cols-1 items-center gap-[25px] md:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] md:gap-[27px] lg:gap-[46px]">
+          <figure className="relative m-0 aspect-[1.18] overflow-hidden rounded-[12px] bg-[#283b38] shadow-[0_15px_36px_rgba(27,40,28,0.125)] isolate md:aspect-auto md:h-full md:min-h-[480px] lg:min-h-[540px]">
             <Image
               src="/assets/images/projects/promise-resort-masterplan.jpg"
               alt="Original architectural masterplan visualization of The Promise Hotel & Resort"

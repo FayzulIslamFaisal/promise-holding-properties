@@ -11,8 +11,8 @@ interface TrustStripProps {
 
 const TrustStrip = ({ items }: TrustStripProps) => {
   return (
-    <section className="border-t border-[#ebe6dc] bg-[#faf8f3] py-7 transition-colors dark:border-white/10 dark:bg-[var(--bg-body)]">
-      <div className="mx-auto grid max-w-[1232px] grid-cols-2 gap-[10px] px-[18px] md:grid-cols-4 md:gap-4 md:px-8">
+    <section className="border-t border-[#ebe6dc] bg-[#faf8f3] px-4 py-7 transition-colors dark:border-white/10 dark:bg-[var(--bg-body)]">
+      <div className="container mx-auto grid grid-cols-2 gap-[10px] md:grid-cols-4 md:gap-4">
         {items.map(({ label, icon: Icon }) => (
           <div
             key={label}
