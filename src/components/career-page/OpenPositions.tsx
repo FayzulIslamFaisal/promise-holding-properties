@@ -89,6 +89,7 @@ const OpenPositions: React.FC<OpenPositionsProps> = ({
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary/70 h-5 w-5" />
               <Input
                 type="text"
+                aria-label="Search job titles, keywords, or locations"
                 placeholder="Search job titles, keywords, locations..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -99,6 +100,7 @@ const OpenPositions: React.FC<OpenPositionsProps> = ({
             {/* Job Type Dropdown Filter */}
             <div className="relative w-full lg:w-48">
               <select
+                aria-label="Filter open positions by job type"
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
                 className="w-full h-12 bg-black/20 border border-primary/20 hover:border-primary/40 rounded-lg px-4 text-sm font-semibold darkLight-text-color focus:outline-none focus:ring-1 focus:ring-primary appearance-none cursor-pointer"

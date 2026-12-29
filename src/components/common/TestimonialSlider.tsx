@@ -132,6 +132,7 @@ const TestimonialSlider = ({ autoplay = false, titleAlign = "center", testimonia
                                     <Image
                                         src={t.src || t.image || "/assets/images/placeholder.png"}
                                         fill
+                                        sizes="(max-width: 768px) 80vw, 40vw"
                                         alt={t.name}
                                         draggable={false}
                                         className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
@@ -152,6 +153,8 @@ const TestimonialSlider = ({ autoplay = false, titleAlign = "center", testimonia
                             {testimonials.map((testimonial: Testimonial | TestimonialItem, index: number) => (
                                 <button
                                     key={testimonial.id || index}
+                                    type="button"
+                                    aria-label={`Show testimonial ${index + 1}`}
                                     onClick={() => setActive(index)}
                                     className={`w-4 h-4 cursor-pointer rounded-full transition-all duration-300 ${isActive(index)
                                         ? 'bg-primary scale-125'
@@ -217,20 +220,24 @@ const TestimonialSlider = ({ autoplay = false, titleAlign = "center", testimonia
                         {/* Navigation buttons */}
                         <div className="flex gap-4 pt-6  md:pt-0">
                             <motion.button
+                                type="button"
+                                aria-label="Previous testimonial"
                                 onClick={handlePrev}
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.95 }}
                                 className="group/button flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-primary backdrop-blur-sm border border-primary/50 transition-all duration-300 hover:bg-black hover:border-black"
                             >
-                                <ArrowLeft className="h-5 w-5 text-primary-foreground transition-all duration-300 group-hover/button:text-white group-hover/button:-translate-x-0.5" />
+                                <ArrowLeft className="h-5 w-5 text-primary-foreground transition-all duration-300 group-hover/button:text-white group-hover/button:-translate-x-0.5" aria-hidden="true" />
                             </motion.button>
                             <motion.button
+                                type="button"
+                                aria-label="Next testimonial"
                                 onClick={handleNext}
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.95 }}
                                 className="group/button flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-primary backdrop-blur-sm border border-primary/50 transition-all duration-300 hover:bg-black hover:border-black"
                             >
-                                <ArrowRight className="h-5 w-5 text-primary-foreground transition-all duration-300 group-hover/button:text-white group-hover/button:translate-x-0.5" />
+                                <ArrowRight className="h-5 w-5 text-primary-foreground transition-all duration-300 group-hover/button:text-white group-hover/button:translate-x-0.5" aria-hidden="true" />
                             </motion.button>
                         </div>
                     </div>

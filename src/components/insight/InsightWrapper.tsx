@@ -34,7 +34,8 @@ const extractTocAndInjectIds = (html: string): { processedHtml: string; tocItems
 
       if (!plainText) return fullMatch;
 
-      const level = Number(levelStr);
+      const level = Number(levelStr) === 1 ? 2 : Number(levelStr);
+      const outputLevel = Number(levelStr) === 1 ? "2" : levelStr;
       const existingIdMatch = attrs.match(/\bid\s*=\s*["']([^"']+)["']/i);
       const baseSlug = plainText
         .toLowerCase()
@@ -67,7 +68,7 @@ const extractTocAndInjectIds = (html: string): { processedHtml: string; tocItems
         updatedAttrs = `${updatedAttrs} class="scroll-mt-28"`;
       }
 
-      return `<h${levelStr}${updatedAttrs}>${innerHtml}</h${levelStr}>`;
+      return `<h${outputLevel}${updatedAttrs}>${innerHtml}</h${outputLevel}>`;
     }
   );
 

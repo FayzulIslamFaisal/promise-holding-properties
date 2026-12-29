@@ -45,10 +45,15 @@ export type RequestOptions = Omit<RequestInit, "body"> & {
   token?: string;
   /** Custom base URL */
   baseUrl?: string;
+  /** Next.js fetch caching / revalidation config */
+  next?: {
+    revalidate?: number | false;
+    tags?: string[];
+  };
 };
 
 async function request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
-  const { body, token, headers: customHeaders, baseUrl, ...rest } = options;
+  const { body, token, headers: customHeaders, baseUrl, next: nextConfig, cache, ...rest } = options;
 
   const headers: Record<string, string> = {
     Accept: "application/json",
@@ -74,12 +79,20 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
   }
 
   try {
-    const response = await fetch(fullUrl, {
+    const fetchInit: RequestInit & { next?: RequestOptions["next"] } = {
       ...rest,
-      cache: "no-store",
       headers,
       body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined,
-    });
+    };
+
+    if (isServer && nextConfig) {
+      fetchInit.next = nextConfig;
+      if (cache) fetchInit.cache = cache;
+    } else {
+      fetchInit.cache = cache ?? "no-store";
+    }
+
+    const response = await fetch(fullUrl, fetchInit);
 
     if (!response.ok) {
       let errorData: ApiErrorResponse | null = null;

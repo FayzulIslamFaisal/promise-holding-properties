@@ -2,20 +2,23 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { Home, MapPin, Sparkles, Trees, Waves } from "lucide-react";
 import TrustStrip, { TrustStripItem } from "../common/TrustStrip";
+import { buildMetadata } from "@/lib/seo";
 
 export const PROMISE_RESORT_SLUG = "the-promise-resort-44891";
 
-export const PROMISE_RESORT_METADATA: Metadata = {
-  title: "The Promise Hotel & Resort | Project Overview",
-  description:
-    "An integrated coastal hospitality and leisure development by Promise Assets Limited in Inani Marine Drive, Cox's Bazar.",
-  openGraph: {
-    title: "The Promise Hotel & Resort | Promise Assets Limited",
+export function getPromiseResortMetadata(
+  path = `/project/${PROMISE_RESORT_SLUG}`
+): Metadata {
+  return buildMetadata({
+    title: "The Promise Hotel & Resort | Cox's Bazar",
     description:
-      "A coastal hospitality & leisure destination in Inani, Cox's Bazar.",
-    images: ["/assets/images/projects/promise-resort-hero.jpg"],
-  },
-};
+      "The Promise Hotel & Resort in Inani Marine Drive, Cox's Bazar—an integrated 125-Bigha coastal hospitality & leisure development by Promise Assets Limited.",
+    path,
+    image: "/assets/images/projects/promise-resort-hero.jpg",
+  });
+}
+
+export const PROMISE_RESORT_METADATA: Metadata = getPromiseResortMetadata();
 
 const RESORT_METRICS = [
   {

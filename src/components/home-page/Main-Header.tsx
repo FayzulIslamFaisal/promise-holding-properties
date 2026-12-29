@@ -18,12 +18,13 @@ const MainHeader = () => {
       <div className="flex justify-between items-center">
         {/* Logo */}
         <div className="w-1/2 lg:w-[25%]">
-          <Link href="/" className="inline-flex items-center">
+          <Link href="/" aria-label="Promise Assets Home" className="inline-flex items-center">
             <Image
               src={settings?.logo_settings.site_logo || "/assets/images/Web-Logo.png"}
               width={160}
               height={58}
-              alt={settings?.general_settings.site_name || "logo"}
+              priority
+              alt={settings?.general_settings.site_name || "Promise Assets Ltd."}
               className="h-10 sm:h-11 lg:h-12 w-auto object-contain"
             />
           </Link>

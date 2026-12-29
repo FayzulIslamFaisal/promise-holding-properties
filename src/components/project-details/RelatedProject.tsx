@@ -201,8 +201,8 @@ const RelatedProject = () => {
                   <ProjectCard project={project} />
                 </SwiperSlide>
               ))}
-              <div className="swiper-button-prev custom-prev"></div>
-              <div className="swiper-button-next custom-next"></div>
+              <button type="button" aria-label="Previous related project" className="swiper-button-prev custom-prev" />
+              <button type="button" aria-label="Next related project" className="swiper-button-next custom-next" />
             </Swiper>
             
 

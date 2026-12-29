@@ -131,8 +131,16 @@ const ProjectTabViewsClient = ({
                 {/* Navigation Buttons */}
                 {shouldShowNavigation && (
                   <>
-                    <div className="swiper-button-prev custom-prev !-left-4 md:!-left-6 !bg-primary hover:!bg-black transition-colors"></div>
-                    <div className="swiper-button-next custom-next !-right-4 md:!-right-6 !bg-primary hover:!bg-black transition-colors"></div>
+                    <button
+                      type="button"
+                      aria-label="Previous projects"
+                      className="swiper-button-prev custom-prev !-left-4 md:!-left-6 !bg-primary hover:!bg-black transition-colors"
+                    />
+                    <button
+                      type="button"
+                      aria-label="Next projects"
+                      className="swiper-button-next custom-next !-right-4 md:!-right-6 !bg-primary hover:!bg-black transition-colors"
+                    />
                   </>
                 )}
               </div>

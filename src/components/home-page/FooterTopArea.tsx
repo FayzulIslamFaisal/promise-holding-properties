@@ -19,6 +19,7 @@ const FooterTopArea = () => {
     interface SocialIcon {
         href: string;
         icon: LucideIcon;
+        label: string;
         className?: string;
     }
     
@@ -37,11 +38,12 @@ const FooterTopArea = () => {
         .map(([key, value]) => ({
             href: value as string,
             icon: iconMapping[key] || Globe,
+            label: key.charAt(0).toUpperCase() + key.slice(1),
             className: "size-5 md:size-6"
         })) : [
-            { href: '#', icon: Facebook, className: "size-5 md:size-6" },
-            { href: '#', icon: Linkedin, className: "size-5 md:size-6" },
-            { href: '#', icon: TwitterIcon, className: "size-5 md:size-6" },
+            { href: '#', icon: Facebook, label: 'Facebook', className: "size-5 md:size-6" },
+            { href: '#', icon: Linkedin, label: 'LinkedIn', className: "size-5 md:size-6" },
+            { href: '#', icon: TwitterIcon, label: 'Twitter', className: "size-5 md:size-6" },
         ];
 
     return (
@@ -77,13 +79,15 @@ const FooterTopArea = () => {
                                             key={index}
                                             href={item.href}
                                             target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`Follow Promise Assets on ${item.label}`}
                                             className="bg-primary text-white 
                                             hover:bg-black hover:text-white 
                                             p-2 rounded-md border border-primary transition-all duration-300 
                                             shadow-md hover:shadow-[0_4px_15px_rgba(255,255,255,0.6)] 
                                             hover:-translate-y-1 transform hover:border-[var(--border-subtle)]"
                                         >
-                                            <IconComponent className={item.className} />
+                                            <IconComponent className={item.className} aria-hidden="true" />
                                         </Link>
                                     );
                                 })}

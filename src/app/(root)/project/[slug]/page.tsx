@@ -1,12 +1,14 @@
 import { Metadata } from "next";
 import ProjectPlotsWrapper from "@/components/plots-list/ProjectPlotsWrapper";
-import { projectService } from "@/services";
-import { PlotDetail } from "@/data/dummyPlots";
-import { ProjectDetail, ApiPlot } from "@/types/api";
 import PromiseResortDetails, {
   PROMISE_RESORT_METADATA,
   PROMISE_RESORT_SLUG,
 } from "@/components/project-details/PromiseResortDetails";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildMetadata } from "@/lib/seo";
+import { projectService } from "@/services";
+import { PlotDetail } from "@/data/dummyPlots";
+import { ProjectDetail, ApiPlot } from "@/types/api";
 import { notFound } from "next/navigation";
 
 type Props = {
@@ -22,18 +24,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const res = await projectService.getProjectPlots(slug);
     const project = res.data;
-    if (!project) return { title: "Project Not Found" };
+    if (!project) {
+      return buildMetadata({
+        title: "Project Not Found",
+        description: "The requested real estate project could not be found.",
+        path: `/project/${slug}`,
+        noIndex: true,
+      });
+    }
 
-    return {
-      title: `${project.project_name} | Plots`,
-      description: `Explore premium plots and available properties in ${project.project_name} by Promise Assets.`,
-      openGraph: {
-        images: project.project_image ? [project.project_image] : [],
-      },
-    };
+    return buildMetadata({
+      title: `${project.project_name} | Plots & Property Details`,
+      description: `Explore residential plots, sizes, pricing, and location details in ${project.project_name}${project.project_location ? ` at ${project.project_location}` : ""} by Promise Assets Limited.`,
+      path: `/project/${slug}`,
+      image: project.project_image || "/assets/images/banners/projects-banner.jpg",
+    });
 
   } catch {
-    return { title: "Project Plots" };
+    return buildMetadata({
+      title: "Project Plots",
+      description: "Explore residential plots and property availability by Promise Assets Limited.",
+      path: `/project/${slug}`,
+    });
   }
 }
 
@@ -52,7 +64,18 @@ const ProjectDetailsPage = async ({
   const { slug } = await params;
 
   if (slug === PROMISE_RESORT_SLUG) {
-    return <PromiseResortDetails />;
+    return (
+      <>
+        <JsonLd
+          data={buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/project" },
+            { name: "The Promise Hotel & Resort", path: `/project/${PROMISE_RESORT_SLUG}` },
+          ])}
+        />
+        <PromiseResortDetails />
+      </>
+    );
   }
 
   let project: ProjectDetail | undefined;
@@ -104,6 +127,13 @@ const ProjectDetailsPage = async ({
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/project" },
+          { name: project.project_name, path: `/project/${slug}` },
+        ])}
+      />
       <ProjectPlotsWrapper project={project} plots={plots} projectSlug={slug} />
     </>
   );

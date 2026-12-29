@@ -6,6 +6,8 @@ export const settingService = {
    * Get all website settings
    */
   async getSettings() {
-    return apiClient.get<ApiResponse<WebsiteSettings>>("/settings");
+    return apiClient.get<ApiResponse<WebsiteSettings>>("/settings", {
+      next: { revalidate: 300 },
+    });
   },
 };

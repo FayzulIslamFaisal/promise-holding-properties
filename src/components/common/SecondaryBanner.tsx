@@ -23,6 +23,7 @@ const SecondaryBanner: React.FC<SecondaryBannerProps> = ({
             src={imageSrc}
             alt={title}
             fill
+            sizes="100vw"
             className="object-cover object-center"
             priority
           />

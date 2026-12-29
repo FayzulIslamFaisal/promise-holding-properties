@@ -27,7 +27,9 @@ export const careerService = {
     }
 
     const queryString = query.toString() ? `?${query.toString()}` : "";
-    return apiClient.get<ApiResponse<CareerJobsResponse>>(`/careers/jobs${queryString}`);
+    return apiClient.get<ApiResponse<CareerJobsResponse>>(`/careers/jobs${queryString}`, {
+      next: { revalidate: 300 },
+    });
   },
 
   /**

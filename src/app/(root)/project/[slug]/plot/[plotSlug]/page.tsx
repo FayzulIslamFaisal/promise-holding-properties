@@ -1,5 +1,7 @@
 import { Metadata } from "next";
 import PlotDetailWrapper from "@/components/plot-details/PlotDetailWrapper";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildMetadata } from "@/lib/seo";
 import { projectService } from "@/services";
 import { PlotDetail } from "@/data/dummyPlots";
 import { ProjectDetail } from "@/types/api";
@@ -58,17 +60,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, plotSlug } = await params;
   try {
     const data = await getMappedPlot(slug, plotSlug);
-    if (!data || !data.plot) return { title: "Plot Not Found" };
+    if (!data || !data.plot) {
+      return buildMetadata({
+        title: "Plot Not Found",
+        description: "The requested plot listing could not be found.",
+        path: `/project/${slug}/plot/${plotSlug}`,
+        noIndex: true,
+      });
+    }
 
-    return {
+    return buildMetadata({
       title: `${data.plot.name} | ${data.project?.project_name}`,
-      description: data.plot.description || `Examine the details of ${data.plot.name} under ${data.project?.project_name} by Promise Assets.`,
-      openGraph: {
-        images: data.plot.image ? [data.plot.image] : [],
-      },
-    };
+      description:
+        data.plot.description ||
+        `Inspect specifications, size (${data.plot.size}), and location details for ${data.plot.name} in ${data.project?.project_name} by Promise Assets Limited.`,
+      path: `/project/${slug}/plot/${plotSlug}`,
+      image: data.plot.image || data.project?.project_image,
+    });
   } catch {
-    return { title: "Plot Details" };
+    return buildMetadata({
+      title: "Plot Details",
+      description: "Inspect residential plot specifications and project location details at Promise Assets Limited.",
+      path: `/project/${slug}/plot/${plotSlug}`,
+    });
   }
 }
 
@@ -87,6 +101,14 @@ const PlotDetailsPage = async ({
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/project" },
+          { name: data.project.project_name || "Project", path: `/project/${slug}` },
+          { name: data.plot.name, path: `/project/${slug}/plot/${plotSlug}` },
+        ])}
+      />
       <PlotDetailWrapper project={data.project} plot={data.plot} />
     </>
   );

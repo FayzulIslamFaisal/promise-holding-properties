@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import LandProjectDetailWrapper from "@/components/land-project/LandProjectDetailWrapper";
 import LandProjectDetailWithMapWrapper from "@/components/land-project/LandProjectDetailWithMapWrapper";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildMetadata } from "@/lib/seo";
 import { projectService } from "@/services";
 import { ProjectDetail } from "@/types/api";
 
@@ -11,31 +13,41 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
-    if (slug === 'demo' || slug === 'demo-map') {
+    if (slug === "demo" || slug === "demo-map") {
       const { dummyLandProject } = await import("@/data/dummyLandProject");
-      return {
+      return buildMetadata({
         title: `${dummyLandProject.project_name} | Land Project`,
-        description: dummyLandProject.project_location,
-        openGraph: {
-          images: [dummyLandProject.project_image],
-        },
-      };
+        description: `Demo land project preview for ${dummyLandProject.project_name} in ${dummyLandProject.project_location}.`,
+        path: `/land-project/${slug}`,
+        image: dummyLandProject.project_image,
+        noIndex: true,
+      });
     }
 
     const res = await projectService.getProjectDetails(slug);
     const project = res.data;
-    if (!project) return { title: "Land Project Not Found" };
+    if (!project) {
+      return buildMetadata({
+        title: "Land Project Not Found",
+        description: "The requested land project could not be found.",
+        path: `/land-project/${slug}`,
+        noIndex: true,
+      });
+    }
 
-    return {
-      title: `${project.project_name} | Land Project`,
-      description: project.project_location || `Examine the details of ${project.project_name} by Promise Assets.`,
-      openGraph: {
-        images: project.project_image ? [project.project_image] : [],
-      },
-    };
+    return buildMetadata({
+      title: `${project.project_name} | Land Development`,
+      description: `Explore land plots, location, and development specifications for ${project.project_name}${project.project_location ? ` in ${project.project_location}` : ""} by Promise Assets Limited.`,
+      path: `/land-project/${slug}`,
+      image: project.project_image || "/assets/images/banners/projects-banner.jpg",
+    });
 
   } catch {
-    return { title: "Land Project Details" };
+    return buildMetadata({
+      title: "Land Project Details",
+      description: "Explore land project specifications and plot options at Promise Assets Limited.",
+      path: `/land-project/${slug}`,
+    });
   }
 }
 
@@ -69,6 +81,15 @@ const LandProjectDetailsPage = async({
 
   return (
     <>
+      {project && slug !== "demo" && slug !== "demo-map" && (
+        <JsonLd
+          data={buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/project" },
+            { name: project.project_name, path: `/land-project/${slug}` },
+          ])}
+        />
+      )}
       {slug === 'demo-map' ? (
         <LandProjectDetailWithMapWrapper project={project} />
       ) : (

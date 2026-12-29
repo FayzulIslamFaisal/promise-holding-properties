@@ -4,22 +4,30 @@ import type { ApiResponse, Project, ProjectDetail, ConnectExploreRequest, Connec
 export const projectService = {
   async getProjects(product_status?: string) {
     const url = product_status ? `/projects?product_status=${product_status}` : "/projects";
-    return apiClient.get<ApiResponse<Project[]>>(url);
+    return apiClient.get<ApiResponse<Project[]>>(url, {
+      next: { revalidate: 300 },
+    });
   },
 
   /** Get project details by slug */
   async getProjectDetails(slug: string) {
-    return apiClient.get<ApiResponse<ProjectDetail>>(`/project-details/${slug}`);
+    return apiClient.get<ApiResponse<ProjectDetail>>(`/project-details/${slug}`, {
+      next: { revalidate: 300 },
+    });
   },
 
   /** Get project plots by project slug */
   async getProjectPlots(slug: string) {
-    return apiClient.get<ApiResponse<ProjectPlotsData>>(`/project-plots/${slug}`);
+    return apiClient.get<ApiResponse<ProjectPlotsData>>(`/project-plots/${slug}`, {
+      next: { revalidate: 300 },
+    });
   },
 
   /** Get plot details by slug */
   async getPlotDetails(slug: string) {
-    return apiClient.get<ApiResponse<PlotDetailsData>>(`/plot-details/${slug}`);
+    return apiClient.get<ApiResponse<PlotDetailsData>>(`/plot-details/${slug}`, {
+      next: { revalidate: 300 },
+    });
   },
 
   /** Submit connect & explore form */

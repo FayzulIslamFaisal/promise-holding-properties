@@ -1,10 +1,16 @@
 
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: "Review the Terms and Conditions of Promise Assets for using our services and website.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Terms & Conditions | Promise Assets",
+  description:
+    "Review the Terms and Conditions governing the use of the Promise Assets Limited website, property listings, and real estate services.",
+  path: "/terms-conditions",
+  image: "/assets/images/banners/terms-banner-v2.jpg",
+  absoluteTitle: true,
+});
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import SecondaryBanner from "@/components/common/SecondaryBanner";
@@ -124,6 +130,12 @@ const TermsConditions = () => {
  
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Terms & Conditions", path: "/terms-conditions" },
+        ])}
+      />
       <SecondaryBanner 
         title="Terms & Conditions"
         subtitle="Legal Governance & Service Agreement"

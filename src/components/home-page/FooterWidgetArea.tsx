@@ -114,7 +114,7 @@ const FooterWidgetArea = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="text-lg tracking-wider">Quick Links</h4>
+            <h2 className="text-lg tracking-wider">Quick Links</h2>
             <ul className="space-y-2 text-gray-400">
               {quickLinks.map((item) => {
                 const isExternal = item?.path.startsWith('http');
@@ -140,7 +140,7 @@ const FooterWidgetArea = () => {
 
           {/* Company Links */}
           <div className="space-y-4">
-            <h4 className="text-lg tracking-wider">Our Company</h4>
+            <h2 className="text-lg tracking-wider">Our Company</h2>
             <ul className="space-y-2 text-gray-400">
               {companyLinks.map((item) => (
                 <li
@@ -158,20 +158,21 @@ const FooterWidgetArea = () => {
 
           {/* Newsletter */}
           <div className="space-y-4">
-            <h4 className="text-lg tracking-wider">Newsletter</h4>
+            <h2 className="text-lg tracking-wider">Newsletter</h2>
             <p className="text-gray-400">
               Your Weekly Monthly Dose of Knowledge and Inspiration
             </p>
 
             <form onSubmit={handleSubscribe} className="flex flex-col space-y-2">
-              <label htmlFor="email" className="text-gray-300">
+              <label htmlFor="footer-newsletter-email" className="text-gray-300">
                 Your Email Address
               </label>
               <div className="relative">
                 <input
                   type="email"
-                  id="email"
+                  id="footer-newsletter-email"
                   name="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   disabled={isLoading}
@@ -181,13 +182,14 @@ const FooterWidgetArea = () => {
                 />
                 <button
                   type="submit"
+                  aria-label="Subscribe to newsletter"
                   disabled={isLoading}
                   className="absolute top-1/2 -translate-y-1/2 right-0 bg-primary hover:bg-primary text-white h-full px-3 py-2 rounded-r transition duration-200 disabled:opacity-70 flex items-center justify-center"
                 >
                   {isLoading ? (
-                    <Loader2 className="size-4 inline-block animate-spin" />
+                    <Loader2 className="size-4 inline-block animate-spin" aria-hidden="true" />
                   ) : (
-                    <SendHorizontalIcon className="size-4 inline-block" />
+                    <SendHorizontalIcon className="size-4 inline-block" aria-hidden="true" />
                   )}
                 </button>
               </div>

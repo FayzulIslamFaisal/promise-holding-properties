@@ -1,18 +1,30 @@
-import { Metadata } from "next";
-import AboutWrapper from "@/components/about-page/AboutWrapper"
+import type { Metadata } from "next";
+import AboutWrapper from "@/components/about-page/AboutWrapper";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: "Learn more about Promise Assets, our mission, vision, and commitment to excellence in real estate development.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "About Promise Assets Limited",
+  description:
+    "Learn about Promise Assets Limited—our mission, core values, transparent land development process, and experienced real estate team in Dhaka.",
+  path: "/about",
+  image: "/assets/images/banners/About.png",
+});
 
-
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const AboutPage = () => {
   return (
-    <AboutWrapper />
-  )
-}
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
+      <AboutWrapper />
+    </>
+  );
+};
 
-export default AboutPage
+export default AboutPage;

@@ -19,6 +19,7 @@ interface Slide {
   title: string;
   short_description?: string;
   slug: string | null;
+  href?: string;
 }
 
 const fallbackSlides: Slide[] = [
@@ -30,7 +31,7 @@ const fallbackSlides: Slide[] = [
 ]
 
 interface HeroSliderProps {
-  banners?: HeaderBanner[]
+  banners?: (HeaderBanner & { href?: string })[]
 }
 
 export default function SuperFlowSlider({ banners }: HeroSliderProps) {
@@ -109,7 +110,12 @@ export default function SuperFlowSlider({ banners }: HeroSliderProps) {
         loop
         centeredSlides
       >
-        {slides.map((slide) => (
+        {slides.map((slide, index) => {
+          const isPrimarySlide = index === 0;
+          const SlideHeading = isPrimarySlide ? "h1" : "h2";
+          const slideHref = slide.href || (slide.slug ? `/project/${slide.slug}` : null);
+
+          return (
           <SwiperSlide key={slide.id}>
             <div className="w-full h-full relative overflow-hidden group">
               {/* Background Image with improved transition and Mouse Parallax */}
@@ -120,14 +126,16 @@ export default function SuperFlowSlider({ banners }: HeroSliderProps) {
                 }}
                 data-swiper-parallax="25%"
               >
-                {slide.slug ? (
-                  <Link href={`/project/${slide.slug}`} className="absolute inset-0 z-1 block">
+                {slideHref ? (
+                  <Link href={slideHref} aria-label={slide.title} className="absolute inset-0 z-1 block">
                     <Image
                       src={slide.image}
                       alt={slide.title}
                       fill
+                      sizes="100vw"
                       className="object-cover transition-all duration-1000"
-                      priority
+                      priority={isPrimarySlide}
+                      loading={isPrimarySlide ? "eager" : "lazy"}
                     />
                   </Link>
                 ) : (
@@ -135,8 +143,10 @@ export default function SuperFlowSlider({ banners }: HeroSliderProps) {
                     src={slide.image}
                     alt={slide.title}
                     fill
+                    sizes="100vw"
                     className="object-cover transition-all duration-1000"
-                    priority
+                    priority={isPrimarySlide}
+                    loading={isPrimarySlide ? "eager" : "lazy"}
                   />
                 )}
               </div>
@@ -146,13 +156,13 @@ export default function SuperFlowSlider({ banners }: HeroSliderProps) {
 
                {/* Text Content Overlay - Cinematic Centering */}
               {(slide.title || slide.short_description) && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10">
-                  <h1
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10 pointer-events-none">
+                  <SlideHeading
                     className="text-white text-3xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-4 md:mb-10 [text-shadow:_0_3px_8px_rgba(0,0,0,0.85)] leading-tight transition-all duration-1000 max-w-[1000px]"
                     data-swiper-parallax="-500"
                   >
                     {slide.title}
-                  </h1>
+                  </SlideHeading>
 
                   {slide.short_description && (
                     <div
@@ -173,7 +183,8 @@ export default function SuperFlowSlider({ banners }: HeroSliderProps) {
               <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-primary to-transparent z-10 opacity-70" />
             </div>
           </SwiperSlide>
-        ))}
+          );
+        })}
       </Swiper>
 
       {/* Progress bar */}
@@ -188,6 +199,7 @@ export default function SuperFlowSlider({ banners }: HeroSliderProps) {
         <Button
           variant="ghost"
           size="icon"
+          aria-label="Toggle fullscreen banner"
           onClick={toggleFullscreen}
           className="bg-black/30 hover:bg-primary/80 backdrop-blur-md border border-white/10 text-white w-10 h-10 rounded-full cursor-pointer transition-all duration-500"
         >

@@ -1,14 +1,19 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import CareerWrapper from "@/components/career-page/CareerWrapper";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { careerService } from "@/services";
 import type { CareerJob } from "@/types/api";
+import { buildBreadcrumbSchema, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Careers | Promise Holding Properties",
-  description: "Join the team at Promise Holding Properties. Explore our open positions, learn about our vibrant company culture, benefits, and start your real estate career in Bangladesh today.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Careers at Promise Assets Limited",
+  description:
+    "Explore open career roles in real estate sales, engineering, architecture, and operations at Promise Assets Limited in Dhaka, Bangladesh.",
+  path: "/career",
+  image: "/assets/images/banners/career-banner.jpg",
+});
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const CareerPage = async () => {
   let initialJobs: CareerJob[] = [];
@@ -27,11 +32,19 @@ const CareerPage = async () => {
   }
 
   return (
-    <CareerWrapper
-      initialJobs={initialJobs}
-      initialDepartments={initialDepartments}
-      initialJobTypes={initialJobTypes}
-    />
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Careers", path: "/career" },
+        ])}
+      />
+      <CareerWrapper
+        initialJobs={initialJobs}
+        initialDepartments={initialDepartments}
+        initialJobTypes={initialJobTypes}
+      />
+    </>
   );
 };
 

@@ -65,8 +65,8 @@ const InsightsSectionClient: React.FC<InsightsSectionClientProps> = ({ blogs }) 
                 />
               </SwiperSlide>
             ))}
-            <div className="swiper-button-prev custom-prev"></div>
-            <div className="swiper-button-next custom-next"></div>
+            <button type="button" aria-label="Previous insight" className="swiper-button-prev custom-prev" />
+            <button type="button" aria-label="Next insight" className="swiper-button-next custom-next" />
           </Swiper>
         ) : (
           <div className="text-center py-20 text-[var(--text-body)]">

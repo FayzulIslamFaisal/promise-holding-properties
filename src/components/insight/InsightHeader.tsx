@@ -25,8 +25,14 @@ const InsightHeader: React.FC<InsightHeaderProps> = ({
     <div className="mb-8">
       <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-5">
         <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-primary" />
-          <span className="darkLight-text-color font-medium">{formattedDate}</span>
+          <Calendar className="w-4 h-4 text-primary" aria-hidden="true" />
+          <time dateTime={date} className="darkLight-text-color font-medium">
+            {formattedDate}
+          </time>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs darkLight-text-color/80">
+          <span>By Promise Assets Editorial Team</span>
         </div>
 
         {primaryTag && (

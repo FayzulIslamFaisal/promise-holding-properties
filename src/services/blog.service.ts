@@ -22,7 +22,9 @@ export const blogService = {
     }
 
     const queryString = query.toString() ? `?${query.toString()}` : "";
-    return apiClient.get<ApiResponse<PaginatedBlogs>>(`/blogs${queryString}`);
+    return apiClient.get<ApiResponse<PaginatedBlogs>>(`/blogs${queryString}`, {
+      next: { revalidate: 300 },
+    });
   },
 
   /**
@@ -30,6 +32,8 @@ export const blogService = {
    * @param slug - The blog slug
    */
   async getBlogBySlug(slug: string) {
-    return apiClient.get<ApiResponse<Blog>>(`/blog-details/${slug}`);
+    return apiClient.get<ApiResponse<Blog>>(`/blog-details/${slug}`, {
+      next: { revalidate: 300 },
+    });
   },
 };

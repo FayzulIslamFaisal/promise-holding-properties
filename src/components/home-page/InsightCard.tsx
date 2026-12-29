@@ -37,6 +37,7 @@ export const InsightCard: React.FC<InsightCardProps> = ({
           src={image}
           alt={title || id}
           fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,#081713d9_0%,#12201b4d_34%,transparent_56%)] transition-opacity duration-500" />
@@ -85,9 +86,13 @@ export const InsightCard: React.FC<InsightCardProps> = ({
             )}
           </div>
 
-          <Link href={`/insights/${id}`} className="btn-glow-accent">
+          <Link
+            href={`/insights/${id}`}
+            aria-label={`Read article: ${title}`}
+            className="btn-glow-accent"
+          >
             <span className="mr-2">Read More</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/button:translate-x-1 animate-pulse" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/button:translate-x-1 animate-pulse" aria-hidden="true" />
           </Link>
         </div>
       </div>

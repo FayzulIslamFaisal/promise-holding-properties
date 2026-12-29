@@ -1,14 +1,16 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dashboard",
-  description: "View and manage your property interests and inquiries on Promise Assets.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Customer Dashboard",
+  description:
+    "View and manage your property interests and inquiries on Promise Assets Limited.",
+  path: "/dashboard",
+  noIndex: true,
+});
 
 const DashboardPage = () => {
-  return (
-    <div>Dashboard</div>
-  )
-}
+  return <div>Dashboard</div>;
+};
 
-export default DashboardPage
+export default DashboardPage;

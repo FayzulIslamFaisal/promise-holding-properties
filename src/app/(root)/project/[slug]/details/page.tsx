@@ -1,11 +1,13 @@
 import { Metadata } from "next";
 import ProjectDetailWrapper from "@/components/project-details/ProjectDetailWrapper";
-import { projectService } from "@/services";
-import { ProjectDetail } from "@/types/api";
 import PromiseResortDetails, {
   PROMISE_RESORT_METADATA,
   PROMISE_RESORT_SLUG,
 } from "@/components/project-details/PromiseResortDetails";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildMetadata } from "@/lib/seo";
+import { projectService } from "@/services";
+import { ProjectDetail } from "@/types/api";
 import { notFound } from "next/navigation";
 
 type Props = {
@@ -21,12 +23,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const res = await projectService.getProjectDetails(slug);
     const project = res.data;
-    if (!project) return { title: "Project Not Found" };
-    return {
-      title: `${project.project_name} | Details`,
-    };
+    if (!project) {
+      return buildMetadata({
+        title: "Project Not Found",
+        description: "The requested project details could not be found.",
+        path: `/project/${slug}/details`,
+        noIndex: true,
+      });
+    }
+    return buildMetadata({
+      title: `${project.project_name} | Architecture & Unit Details`,
+      description: `Review architectural layouts, building specifications, unit areas, and location details for ${project.project_name}${project.project_location ? ` in ${project.project_location}` : ""}.`,
+      path: `/project/${slug}/details`,
+      image: project.project_image || "/assets/images/banners/projects-banner.jpg",
+    });
   } catch {
-    return { title: "Project Details" };
+    return buildMetadata({
+      title: "Project Details",
+      description: "Explore building details and unit specifications from Promise Assets Limited.",
+      path: `/project/${slug}/details`,
+    });
   }
 }
 
@@ -40,7 +56,18 @@ const ProjectDetailsPage = async ({
   const { slug } = await params;
 
   if (slug === PROMISE_RESORT_SLUG) {
-    return <PromiseResortDetails />;
+    return (
+      <>
+        <JsonLd
+          data={buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/project" },
+            { name: "The Promise Hotel & Resort", path: `/project/${PROMISE_RESORT_SLUG}` },
+          ])}
+        />
+        <PromiseResortDetails />
+      </>
+    );
   }
 
   let project: ProjectDetail | undefined;
@@ -57,7 +84,17 @@ const ProjectDetailsPage = async ({
   }
 
   return (
-    <ProjectDetailWrapper project={project} />
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/project" },
+          { name: project.project_name, path: `/project/${slug}` },
+          { name: "Details", path: `/project/${slug}/details` },
+        ])}
+      />
+      <ProjectDetailWrapper project={project} />
+    </>
   );
 }
 

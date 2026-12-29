@@ -35,58 +35,61 @@ const RelatedProjectCard = ({ project }: ProjectCardProps) => {
   const badgeClass = getBadgeClass(project.product_status);
 
   return (
-    <Link href={`/project/${project.slug}`} className="block">
-      <motion.div
-        className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden rounded-xl cursor-pointer group"
-        whileHover={{ scale: 1.02 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-      >
-        {/* Background Image */}
-        <div className="absolute inset-0 w-full h-full">
-          <Image
-            src={project.image || "/assets/images/placeholder.png"}
-            alt={project.title}
-            fill
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
-          />
-        </div>
-
-        {/* Clean Bottom Gradient for Caption Readability */}
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,#081713d9_0%,#12201b4d_34%,transparent_56%)] transition-opacity duration-300" />
-
-        {/* Content Overlay */}
-        <div className="absolute inset-0 flex flex-col justify-between text-white">
-          {/* Top: Category Badge */}
-          <div className="flex justify-start pt-6 ps-6">
-            <Badge
-              className={`px-3 py-1.5 text-sm font-medium rounded-full shadow-xl border-0 z-10 ${badgeClass}`}
-            >
-              {project.product_status || "Project"}
-            </Badge>
-          </div>
-
-          {/* Bottom: Project Info */}
-          <div className="space-y-3 p-6 transform transition-transform duration-300 group-hover:-translate-y-2">
-            <h3 className="text-white text-2xl font-bold leading-tight drop-shadow-sm">
-              {project.title}
-            </h3>
-            <div className="flex items-center space-x-2 text-white/90 drop-shadow-sm">
-              <MapPin size={16} className="text-white/90" />
-              <span className="text-sm font-medium">{project.location}</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-white/80 group-hover:text-white transition-colors duration-300 w-fit">
-              View Project Details
-              <ArrowRight className="w-4 h-4" />
-            </div>
-          </div>
-        </div>
-
-        {/* Hover Shadow Effect */}
-        <div
-          className="absolute inset-0 rounded-xl shadow-card-hover opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+    <motion.article
+      className="relative h-[400px] md:h-[500px] lg:h-[600px] w-full overflow-hidden rounded-xl cursor-pointer group"
+      whileHover={{ scale: 1.02 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+    >
+      {/* Background Image */}
+      <div className="absolute inset-0 w-full h-full">
+        <Image
+          src={project.image || "/assets/images/placeholder.png"}
+          alt={project.title}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-110"
         />
-      </motion.div>
-    </Link>
+      </div>
+
+      {/* Clean Bottom Gradient for Caption Readability */}
+      <div className="absolute inset-0 bg-[linear-gradient(0deg,#081713d9_0%,#12201b4d_34%,transparent_56%)] transition-opacity duration-300" />
+
+      {/* Content Overlay */}
+      <div className="relative z-10 flex h-full flex-col justify-between text-white">
+        {/* Top: Category Badge */}
+        <div className="flex justify-start pt-6 ps-6">
+          <Badge
+            className={`px-3 py-1.5 text-sm font-medium rounded-full shadow-xl border-0 z-10 ${badgeClass}`}
+          >
+            {project.product_status || "Project"}
+          </Badge>
+        </div>
+
+        {/* Bottom: Project Info */}
+        <div className="space-y-3 p-6 transform transition-transform duration-300 group-hover:-translate-y-2">
+          <h3 className="text-white text-2xl font-bold leading-tight drop-shadow-sm">
+            {project.title}
+          </h3>
+          <div className="flex items-center space-x-2 text-white/90 drop-shadow-sm">
+            <MapPin size={16} className="text-white/90" aria-hidden="true" />
+            <span className="text-sm font-medium">{project.location}</span>
+          </div>
+          <Link
+            href={`/project/${project.slug}`}
+            aria-label={`View project details for ${project.title}`}
+            className="flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white transition-colors duration-300 w-fit"
+          >
+            View Project Details
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+
+      {/* Hover Shadow Effect */}
+      <div
+        className="absolute inset-0 rounded-xl shadow-card-hover opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+      />
+    </motion.article>
   );
 };
 

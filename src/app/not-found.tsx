@@ -17,9 +17,9 @@ const NotFound = () => {
 
       {/* Overlay content */}
       <div className="absolute inset-0 z-2 flex flex-col items-center justify-center text-center px-4">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-8 text-white">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-8 text-white">
           Oops! 404 Page Not Found
-        </h2>
+        </h1>
         <p className="text-lg md:text-xl mb-6 text-white">
           The page you{"'"}re looking for doesn{"’"}t exist or has been moved.
         </p>

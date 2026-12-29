@@ -18,8 +18,9 @@ const ProjectVideoThumbnail = () => {
 
           <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-2xl border border-[var(--border-subtle)]">
             <iframe 
-              src="https://www.youtube.com/embed/fM98yvsfH04?autoplay=1&loop=1&mute=1&playlist=fM98yvsfH04&controls=1&showinfo=0&rel=0&vq=hd1080" 
-              title="Explore Our Projects" 
+              src="https://www.youtube.com/embed/fM98yvsfH04?loop=1&mute=1&playlist=fM98yvsfH04&controls=1&rel=0" 
+              title="Explore Promise Assets Limited Real Estate Projects" 
+              loading="lazy"
               className="absolute top-0 left-0 w-full h-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
               allowFullScreen
