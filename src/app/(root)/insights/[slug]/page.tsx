@@ -42,9 +42,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       modifiedTime: blog.updated_at || blog.created_at,
     });
   } catch {
-    return {
+    return buildMetadata({
       title: "Article Not Found",
-    };
+      description: "The requested insight article could not be found.",
+      path: `/insights/${slug}`,
+      noIndex: true,
+    });
   }
 }
 

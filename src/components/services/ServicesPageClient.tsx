@@ -540,11 +540,16 @@ const ServicesPageClient = ({
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
-                  {isOpen && (
-                    <p className="m-0 pr-7 pb-[19px] text-[15px] leading-[1.65] text-[#626660] dark:text-[#c3c5bb]">
-                      {faq.answer}
-                    </p>
-                  )}
+                  <p
+                    hidden={!isOpen}
+                    className={
+                      isOpen
+                        ? "m-0 pr-7 pb-[19px] text-[15px] leading-[1.65] text-[#626660] dark:text-[#c3c5bb]"
+                        : "hidden"
+                    }
+                  >
+                    {faq.answer}
+                  </p>
                 </div>
               );
             })}

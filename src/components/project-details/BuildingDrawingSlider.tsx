@@ -81,8 +81,8 @@ export default function BuildingDrawingSlider({ project }: BuildingDrawingSlider
             </SwiperSlide>
           ))}
 
-          <div className="swiper-button-prev custom-prev" />
-          <div className="swiper-button-next custom-next" />
+          <button type="button" aria-label="Previous slide" className="swiper-button-prev custom-prev" />
+          <button type="button" aria-label="Next slide" className="swiper-button-next custom-next" />
         </Swiper>
       </div>
     </section>

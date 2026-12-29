@@ -1,59 +1,77 @@
-# SEO Validation Report — Build & Runtime Checks
+# SEO Validation Report — Build, Regression Tests & Runtime Verification
 
 **Repository:** `c:\Project\promise-assets\promise-holding-properties`  
-**Date:** 2026-12-29
+**Date:** 2026-12-29  
+**Verified Build State:** Post-Phase-2 fixes (on `main`)
 
 ---
 
-## 1. TypeScript, ESLint & Production Build
+## 1. Automated Tests, TypeScript & Production Build
 
-| Check | Command | Result |
+| Check | Command | Observed Result |
 | :--- | :--- | :--- |
-| TypeScript | `npx tsc --noEmit` | **Passed** (`exit 0`) |
-| Next.js ESLint + Production Build | `npm run build` | **Passed** (`Compiled successfully in 5.1s`, `Generating static pages (20/20)`, `exit 0`) |
+| SEO Regression Suite | `npm run test:seo` | **PASS** — `10/10` tests passed (`0` failed, `0` skipped, `2` suites) |
+| TypeScript Check | `npx tsc --noEmit` | **PASS** — `exit 0` |
+| ESLint + Production Build | `npm run build` | **PASS** — `Compiled successfully in 15.0s`, `Linting and checking validity of types`, `Generating static pages (20/20)`, `exit 0` |
 
 ---
 
-## 2. Production Server Endpoint & HTML Validation (`next start -p 3099`, `User-Agent: SEOmator/8.1.0`)
+## 2. Production Server Runtime Verification (`npx next start -p 3099`)
 
-### Crawl Endpoints
-- `GET /robots.txt` → **HTTP `200`** — Contains `User-Agent: *`, `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, `ChatGPT-User`, `Disallow` for private/demo routes, `Host: https://promiseassets.com`, and `Sitemap: https://promiseassets.com/sitemap.xml`.
-- `GET /sitemap.xml` → **HTTP `200`** (`4,938` bytes) — Valid XML listing `26` URLs (`12` static routes + `3` active projects + `1` resort details page + `7` plots + `3` insights articles).
-- `GET /llms.txt` → **HTTP `200`** (`2,022` bytes) — Serves structured Markdown overview.
+Tested directly against the compiled production server with `User-Agent: SEOmator/8.1.0` and browser UA `Mozilla/5.0`:
 
-### Security Headers Verified on `/`
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: SAMEORIGIN`
-- `Referrer-Policy: strict-origin-when-cross-origin`
-- `Permissions-Policy: camera=(), microphone=(), geolocation=(self)`
-- `Cross-Origin-Opener-Policy: same-origin-allow-popups`
-- `Strict-Transport-Security: max-age=31536000; includeSubDomains`
-- `Content-Security-Policy` present (`frame-ancestors 'self'`, YouTube embeds, `spider.promiseassets.com`, local dev ports permitted).
+### Crawl & AI Endpoints
+- `GET /robots.txt` → **HTTP `200`** (`546` bytes)
+  - Both `User-Agent: *` and `User-Agent: Googlebot / Bingbot / OAI-SearchBot / PerplexityBot / ChatGPT-User` consistently disallow `/api/`, `/dashboard`, `/customer`, `/login`, `/agent-list`, `/all-related-projects`, `/land-project/demo`.
+  - Declares `Host: https://promiseassets.com` and `Sitemap: https://promiseassets.com/sitemap.xml`.
+- `GET /sitemap.xml` → **HTTP `200`** (`4,409` bytes)
+  - Valid XML containing **`23` canonical URLs**: `10` static public routes (`/`, `/project`, `/services`, `/about`, `/landowner`, `/insights`, `/contact`, `/career`, `/privacy-policy`, `/terms-conditions`), `3` active projects, `7` plots, and `3` insights articles.
+  - Excludes `/agent-list`, `/all-related-projects`, duplicate `/project/the-promise-resort-44891/details`, private routes, and demo routes.
+- `GET /llms.txt` → **HTTP `200`** (`2,022` bytes)
 
-### Rendered HTML Structure Across Routes (`next start`)
-| Route | HTTP | Response Time | `<title>` in `<head>` / `<body>` | Canonical | OG / Twitter | JSON-LD Scripts | First Heading / `<h1>` Count | `<nav>` Count | `noindex` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `/` | 200 | 145ms | 1 / 0 | 1 | 1 / 1 | 1 | `H1` / 1 | 2 | False |
-| `/services` | 200 | 17ms | 1 / 0 | 1 | 1 / 1 | 3 | `H1` / 1 | 3 | False |
-| `/project` | 200 | 37ms | 1 / 0 | 1 | 1 / 1 | 2 | `H1` / 1 | 2 | False |
-| `/project/promise-haven-city-7238` | 200 | 28ms | 1 / 0 | 1 | 1 / 1 | 2 | `H1` / 1 | 2 | False |
-| `/project/the-promise-resort-44891` | 200 | 21ms | 1 / 0 | 1 | 1 / 1 | 2 | `H1` / 1 | 2 | False |
-| `/insights` | 200 | 7ms | 1 / 0 | 1 | 1 / 1 | 2 | `H1` / 1 | 2 | False |
-| `/insights/gated-community-vs-standalone-flats-the-honest-truth-for-dhaka-families` | 200 | 51ms | 1 / 0 | 1 | 1 / 1 | 2 | `H1` / 1 | 3 | False |
-| `/about` | 200 | 9ms | 1 / 0 | 1 | 1 / 1 | 2 | `H1` / 1 | 2 | False |
-| `/career` | 200 | 10ms | 1 / 0 | 1 | 1 / 1 | 2 | `H1` / 1 | 2 | False |
-| `/contact` | 200 | 5ms | 1 / 0 | 1 | 1 / 1 | 2 | `H1` / 1 | 2 | False |
-| `/login` | 200 | 5ms | 1 / 0 | 1 | 1 / 1 | 1 | `H2` / 0 | 2 | **True** |
-| `/not-a-real-page-xyz` | **404** | 10ms | 1 / 0 | 1 | 1 / 1 | 1 | `H1` / 1 | 2 | **True** |
+### Route-by-Route Rendered HTML & Schema Validation
 
-### JSON-LD Parsing Validation
-Parsed all `<script type="application/ld+json">` payloads via `ConvertFrom-Json`:
-- `Organization+RealEstateAgent`, `WebSite` — **Valid JSON-LD**
-- `BreadcrumbList` — **Valid JSON-LD**
-- `FAQPage` — **Valid JSON-LD**
+| Route | HTTP | `ms` | `<title>` Head / Body | Canonical | Desc Len | OG / TW | `noindex` | H1 Count / First H | `<nav>` Count | JSON-LD Valid (Schemas) |
+| :--- | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `/` | 200 | 115 | 59ch / 0 | `https://promiseassets.com` | 162 | true / true | False | 1 / H1 | 2 | Valid (`Organization+RealEstateAgent`, `WebSite`) |
+| `/services` | 200 | 12 | 52ch / 0 | `https://promiseassets.com/services` | 154 | true / true | False | 1 / H1 | 3 | Valid (`Org`, `WebSite`, `BreadcrumbList`, `FAQPage`; `faqInDom=true`) |
+| `/project` | 200 | 27 | 55ch / 0 | `https://promiseassets.com/project` | 151 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/project/promise-haven-city-7238` | 200 | 25 | 66ch / 0 | `.../project/promise-haven-city-7238` | 140 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/project/promise-heights-76597` | 200 | 19 | 63ch / 0 | `.../project/promise-heights-76597` | 146 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/project/the-promise-resort-44891` | 200 | 18 | 66ch / 0 | `.../project/the-promise-resort-44891` | 167 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/project/the-promise-resort-44891/details` | 200 | 17 | 66ch / 0 | `.../project/the-promise-resort-44891` | 167 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/project/promise-haven-city-7238/plot/promise-haven-city-10` | 200 | 491 | 66ch / 0 | `.../plot/promise-haven-city-10` | 145 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/insights` | 200 | 12 | 57ch / 0 | `https://promiseassets.com/insights` | 144 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/insights/gated-community-vs-standalone-flats-the-honest-truth-for-dhaka-families` | 200 | 27 | 77ch / 0 | `.../gated-community-vs-standalone-flats-...` | 157 | true / true | False | 1 / H1 | 3 | Valid (`Org`, `WebSite`, `BreadcrumbList`, `Article`) |
+| `/about` | 200 | 11 | 45ch / 0 | `https://promiseassets.com/about` | 141 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/career` | 200 | 7 | 50ch / 0 | `https://promiseassets.com/career` | 137 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/contact` | 200 | 6 | 47ch / 0 | `https://promiseassets.com/contact` | 136 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/landowner` | 200 | 5 | 52ch / 0 | `https://promiseassets.com/landowner` | 138 | true / true | False | 1 / H1 | 2 | Valid (`Org`, `WebSite`, `BreadcrumbList`) |
+| `/login` | 200 | 5 | 31ch / 0 | `https://promiseassets.com/login` | 105 | true / true | **True** | 0 / H2 | 2 | Valid (`Org`, `WebSite`) |
+| `/dashboard` | 200 | 5 | 35ch / 0 | `https://promiseassets.com/dashboard` | 80 | true / true | **True** | 0 / H2 | 2 | Valid (`Org`, `WebSite`) |
+| `/customer` | 200 | 5 | 40ch / 0 | `https://promiseassets.com/customer` | 90 | true / true | **True** | 1 / H1 | 2 | Valid (`Org`, `WebSite`) |
+| `/agent-list` | 200 | 7 | 47ch / 0 | `https://promiseassets.com/agent-list` | 146 | true / true | **True** | 1 / H1 | 2 | Valid (`Org`, `WebSite`) |
+| `/all-related-projects` | 200 | 6 | 49ch / 0 | `https://promiseassets.com/all-related-projects` | 139 | true / true | **True** | 1 / H1 | 2 | Valid (`Org`, `WebSite`) |
+| `/land-project/demo` | 200 | 23 | 50ch / 0 | `https://promiseassets.com/land-project/demo` | 65 | true / true | **True** | 1 / H1 | 2 | Valid (`Org`, `WebSite`) |
+| `/insights/does-not-exist-slug` | **404** | 266 | 59ch / 0 | `NONE` | 162 | true / true | **True** | 0 / H- | 0 | N/A |
+| `/land-project/does-not-exist-slug` | **404** | 161 | 59ch / 0 | `NONE` | 162 | true / true | **True** | 0 / H- | 0 | N/A |
+| `/not-a-real-page-xyz` | **404** | 7 | 59ch / 0 | `NONE` | 162 | true / true | **True** | 1 / H1 | 2 | Valid (`Org`, `WebSite`) |
+
+### Additional Browser & Security Checks
+- **`User-Agent: Mozilla/5.0` on `/project/promise-haven-city-7238`:** `BROWSER_UA_DYN_TITLE_IN_HEAD = true`
+- **Security Headers on `/`:**
+  - `X-Content-Type-Options: nosniff`
+  - `X-Frame-Options: SAMEORIGIN`
+  - `Referrer-Policy: strict-origin-when-cross-origin`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=(self)`
+  - `Cross-Origin-Opener-Policy: same-origin-allow-popups`
+  - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
+  - `Content-Security-Policy`: present (`default-src 'self'`, YouTube frames, `spider.promiseassets.com`, `fonts.googleapis.com`/`fonts.gstatic.com`, `https:` images).
 
 ---
 
-## 3. Baseline vs. Post-Deploy SEOmator Scope
-- **Pre-change live baseline (`https://promiseassets.com`)**: `crawl = 86/100 (Grade B)`, `cwv/mobile = 83/100 (Grade B)`.
-- **Post-deploy SEOmator CLI re-audit**: Pending deployment of `promise-holding-properties` to `https://promiseassets.com` and Cloudflare rule updates documented in [SEO_REMAINING_TASKS.md](file:///c:/Project/promise-assets/promise-holding-properties/SEO_REMAINING_TASKS.md).
+## 3. Comparison vs. Prior `SEO_VALIDATION_REPORT.md`
+
+- Prior report listed `26` sitemap URLs (including non-canonical `/the-promise-resort-44891/details` and dummy `/agent-list`, `/all-related-projects`) and reported a canonical tag present on `/not-a-real-page-xyz` (`Canonical: 1`).
+- Updated verification confirms `/sitemap.xml` now serves `23` clean canonical URLs, `/not-a-real-page-xyz` and invalid dynamic slugs (`/insights/does-not-exist-slug`, `/land-project/does-not-exist-slug`) return HTTP `404` with `noindex=true` and `canon="NONE"`, and `/services` FAQ answers render directly in initial SSR HTML (`faqInDom=true`).
+- **Live production audit (`https://promiseassets.com`) remains PENDING deployment.** Local verification does not replace live SEOmator checks after deploy.

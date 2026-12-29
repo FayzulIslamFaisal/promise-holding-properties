@@ -42,9 +42,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   } catch {
     return buildMetadata({
-      title: "Project Plots",
-      description: "Explore residential plots and property availability by Promise Assets Limited.",
+      title: "Project Not Found",
+      description: "The requested real estate project could not be found.",
       path: `/project/${slug}`,
+      noIndex: true,
     });
   }
 }

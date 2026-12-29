@@ -182,11 +182,6 @@ export function buildWebSiteSchema() {
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/insights?search={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 

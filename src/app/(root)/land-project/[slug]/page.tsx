@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import LandProjectDetailWrapper from "@/components/land-project/LandProjectDetailWrapper";
 import LandProjectDetailWithMapWrapper from "@/components/land-project/LandProjectDetailWithMapWrapper";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -44,9 +45,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   } catch {
     return buildMetadata({
-      title: "Land Project Details",
-      description: "Explore land project specifications and plot options at Promise Assets Limited.",
+      title: "Land Project Not Found",
+      description: "The requested land project could not be found.",
       path: `/land-project/${slug}`,
+      noIndex: true,
     });
   }
 }
@@ -77,6 +79,10 @@ const LandProjectDetailsPage = async({
     }
   } catch (error) {
     console.error("Error fetching project details:", error);
+  }
+
+  if (!project && slug !== "demo" && slug !== "demo-map") {
+    notFound();
   }
 
   return (

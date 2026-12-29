@@ -79,9 +79,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   } catch {
     return buildMetadata({
-      title: "Plot Details",
-      description: "Inspect residential plot specifications and project location details at Promise Assets Limited.",
+      title: "Plot Not Found",
+      description: "The requested plot listing could not be found.",
       path: `/project/${slug}/plot/${plotSlug}`,
+      noIndex: true,
     });
   }
 }

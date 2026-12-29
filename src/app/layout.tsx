@@ -61,9 +61,6 @@ export async function generateMetadata(): Promise<Metadata> {
       keywords:
         settings?.seo_settings?.meta_keywords?.trim() ||
         "Promise Assets, real estate Bangladesh, Dhaka plots, land share Dhaka, Cox's Bazar resort",
-      alternates: {
-        canonical: SITE_URL,
-      },
       openGraph: {
         title: defaultTitle,
         description,
@@ -92,9 +89,6 @@ export async function generateMetadata(): Promise<Metadata> {
         template: `%s | ${SITE_SHORT_NAME}`,
       },
       description: DEFAULT_SEO_DESCRIPTION,
-      alternates: {
-        canonical: SITE_URL,
-      },
       openGraph: {
         title: DEFAULT_SEO_TITLE,
         description: DEFAULT_SEO_DESCRIPTION,

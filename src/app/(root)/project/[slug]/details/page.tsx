@@ -39,9 +39,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   } catch {
     return buildMetadata({
-      title: "Project Details",
-      description: "Explore building details and unit specifications from Promise Assets Limited.",
+      title: "Project Not Found",
+      description: "The requested project details could not be found.",
       path: `/project/${slug}/details`,
+      noIndex: true,
     });
   }
 }

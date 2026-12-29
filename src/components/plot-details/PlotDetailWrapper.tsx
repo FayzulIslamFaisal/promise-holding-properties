@@ -87,9 +87,9 @@ const PlotDetailWrapper = ({ project, plot }: PlotDetailWrapperProps) => {
         <section className="px-4 py-20 dark:bg-[var(--bg-body)] bg-white">
           <div className="container mx-auto max-w-2xl text-center">
             <div className="p-8 md:p-12 rounded-3xl border-2 border-dashed border-primary/25 bg-primary/5 shadow-2xl relative overflow-hidden backdrop-blur-sm">
-              <h3 className="text-2xl md:text-3xl font-extrabold text-[var(--brand-dark)] dark:text-white mb-4 tracking-tight">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-[var(--brand-dark)] dark:text-white mb-4 tracking-tight">
                 No Buildings Found
-              </h3>
+              </h2>
               <p className="text-base md:text-lg darkLight-text-color max-w-md mx-auto leading-relaxed">
                 We are sorry, but there are no buildings or units currently associated with this plot. Please contact us for more information.
               </p>

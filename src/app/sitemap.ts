@@ -16,8 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/insights`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/career`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${SITE_URL}/agent-list`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/all-related-projects`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/privacy-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms-conditions`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
@@ -53,12 +51,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             });
 
             if (project.slug === "the-promise-resort-44891") {
-              addEntry({
-                url: `${SITE_URL}/project/${project.slug}/details`,
-                lastModified: now,
-                changeFrequency: "weekly",
-                priority: 0.75,
-              });
               return;
             }
 
@@ -84,15 +76,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     if (blogsRes.status === "fulfilled" && blogsRes.value?.data?.blogs) {
-      for (const blog of blogsRes.value.data.blogs) {
-        if (!blog.slug?.trim()) continue;
-        const modified = blog.updated_at || blog.created_at;
-        addEntry({
-          url: `${SITE_URL}/insights/${blog.slug}`,
-          lastModified: modified ? new Date(modified) : now,
-          changeFrequency: "monthly",
-          priority: 0.75,
-        });
+      const addBlogs = (blogs: typeof blogsRes.value.data.blogs) => {
+        for (const blog of blogs) {
+          if (!blog.slug?.trim()) continue;
+          const modified = blog.updated_at || blog.created_at;
+          addEntry({
+            url: `${SITE_URL}/insights/${blog.slug}`,
+            lastModified: modified ? new Date(modified) : now,
+            changeFrequency: "monthly",
+            priority: 0.75,
+          });
+        }
+      };
+
+      addBlogs(blogsRes.value.data.blogs);
+
+      const lastPage = blogsRes.value.data.last_page || 1;
+      if (lastPage > 1) {
+        const remainingPages = await Promise.allSettled(
+          Array.from({ length: lastPage - 1 }, (_, i) =>
+            blogService.getBlogs({ per_page: 100, page: i + 2 })
+          )
+        );
+        for (const pageRes of remainingPages) {
+          if (pageRes.status === "fulfilled" && pageRes.value?.data?.blogs) {
+            addBlogs(pageRes.value.data.blogs);
+          }
+        }
       }
     }
   } catch (err) {
