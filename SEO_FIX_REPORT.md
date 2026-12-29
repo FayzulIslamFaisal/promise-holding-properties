@@ -43,7 +43,7 @@ Only verified P0/P1/P2 findings from [SEO_CODE_REVIEW.md](file:///c:/Project/pro
 ### Fix 5 — Expose FAQ Answers in Initial SSR DOM on `/services` & Fix Minor Heading/Control Accessibility (P1-4, P2-1, P2-2)
 - **Root Cause:** Collapsed accordion FAQ answers were omitted from initial DOM (`{isOpen && ...}`) despite being present in `FAQPage` JSON-LD; `PlotDetailWrapper` empty state used `<h3>` under `<h1>`; `BuildingDrawingSlider` prev/next controls were `<div>` elements without `aria-label`.
 - **Files Modified:**
-  - [src/components/services/ServicesPageClient.tsx](file:///c:/Project/promise-assets/promise-holding-properties/src/components/services/ServicesPageClient.tsx) — Rendered FAQ answer `<p>` with `hidden={!isOpen}` so collapsed visual layout is unchanged while SSR DOM contains all 10 answers.
+  - [src/components/services/ServicesPageClient.tsx](file:///c:/Project/promise-assets/promise-holding-properties/src/components/services/ServicesPageClient.tsx) — Rendered FAQ answer `<p>` with `hidden={!isOpen}` so collapsed visual layout is unchanged while SSR DOM contains all 10 answers; also added `"admin"` phone fallback guard so CTA displays `09647 444 444` instead of backend's `"admin"` placeholder.
   - [src/components/plot-details/PlotDetailWrapper.tsx](file:///c:/Project/promise-assets/promise-holding-properties/src/components/plot-details/PlotDetailWrapper.tsx) — Changed `<h3>No Buildings Found</h3>` to `<h2>No Buildings Found</h2>`.
   - [src/components/project-details/BuildingDrawingSlider.tsx](file:///c:/Project/promise-assets/promise-holding-properties/src/components/project-details/BuildingDrawingSlider.tsx) — Upgraded slider `<div>` controls to `<button type="button" aria-label="..." />`.
 

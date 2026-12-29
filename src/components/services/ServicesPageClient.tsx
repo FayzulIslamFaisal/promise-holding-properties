@@ -38,7 +38,11 @@ const ServicesPageClient = ({
   faqs,
 }: ServicesPageClientProps) => {
   const settings = useSettings();
-  const phone = settings?.general_settings?.site_phone || "09647 444 444";
+  const rawPhone = settings?.general_settings?.site_phone;
+  const phone =
+    rawPhone && rawPhone.toLowerCase() !== "admin" && /\d/.test(rawPhone)
+      ? rawPhone
+      : "09647 444 444";
   const email = settings?.general_settings?.site_email || "info@promiseassets.com";
 
   const [selectedCategory, setSelectedCategory] =
