@@ -1,15 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 
-const DISALLOW_PATHS = [
-  "/api/",
-  "/dashboard",
-  "/customer",
-  "/login",
-  "/agent-list",
-  "/all-related-projects",
-  "/land-project/demo",
-];
+const DISALLOW_PATHS = ["/api/", "/dashboard", "/customer", "/login"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

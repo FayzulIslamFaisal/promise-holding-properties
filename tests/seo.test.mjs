@@ -122,9 +122,6 @@ describe("Robots & Sitemap regression checks", () => {
       "/dashboard",
       "/customer",
       "/login",
-      "/agent-list",
-      "/all-related-projects",
-      "/land-project/demo",
     ]) {
       assert.ok(
         wildcardRule.disallow?.includes(restricted),
@@ -132,7 +129,27 @@ describe("Robots & Sitemap regression checks", () => {
       );
     }
 
+    for (const noIndexCrawlable of [
+      "/agent-list",
+      "/all-related-projects",
+      "/land-project/demo",
+    ]) {
+      assert.equal(
+        wildcardRule.disallow?.includes(noIndexCrawlable),
+        false,
+        `${noIndexCrawlable} must remain crawlable so Googlebot can read noindex metadata`
+      );
+    }
+
     assert.equal(config.sitemap, `${SITE_URL}/sitemap.xml`);
+  });
+
+  it("keeps localhost permissions and unsafe-eval out of production CSP", () => {
+    const nextConfigSource = readProjectFile("next.config.ts");
+    assert.ok(
+      nextConfigSource.includes('process.env.NODE_ENV !== "production"'),
+      "next.config.ts must gate dev-only CSP origins and unsafe-eval on non-production mode"
+    );
   });
 
   it("does not leak RootLayout canonical onto 404 or fallback error routes", () => {

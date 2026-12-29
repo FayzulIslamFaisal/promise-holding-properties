@@ -36,13 +36,18 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
+    const isDev = process.env.NODE_ENV !== "production";
+    const devScriptEval = isDev ? " 'unsafe-eval'" : "";
+    const devLocalOrigins = isDev ? " http://127.0.0.1:8000 http://localhost:8000" : "";
+    const devWsOrigins = isDev ? " ws://localhost:3000 ws://127.0.0.1:3000" : "";
+
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.youtube.com https://www.gstatic.com https://static.cloudflareinsights.com",
+      `script-src 'self' 'unsafe-inline'${devScriptEval} https://www.youtube.com https://www.gstatic.com https://static.cloudflareinsights.com`,
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "img-src 'self' data: blob: https: http://127.0.0.1:8000 http://localhost:8000",
+      `img-src 'self' data: blob: https:${devLocalOrigins}`,
       "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self' https://spider.promiseassets.com http://127.0.0.1:8000 http://localhost:8000 https://www.youtube.com",
+      `connect-src 'self' https://spider.promiseassets.com https://www.youtube.com https://cloudflareinsights.com${devLocalOrigins}${devWsOrigins}`,
       "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
       "frame-ancestors 'self'",
       "base-uri 'self'",

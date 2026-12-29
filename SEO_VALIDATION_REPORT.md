@@ -10,9 +10,9 @@
 
 | Check | Command | Observed Result |
 | :--- | :--- | :--- |
-| SEO Regression Suite | `npm run test:seo` | **PASS** — `10/10` tests passed (`0` failed, `0` skipped, `2` suites) |
+| SEO Regression Suite | `npm run test:seo` | **PASS** — `11/11` tests passed (`0` failed, `0` skipped, `2` suites) |
 | TypeScript Check | `npx tsc --noEmit` | **PASS** — `exit 0` |
-| ESLint + Production Build | `npm run build` | **PASS** — `Compiled successfully in 15.0s`, `Linting and checking validity of types`, `Generating static pages (20/20)`, `exit 0` |
+| ESLint + Production Build | `npm run build` | **PASS** — `Compiled successfully in 12.9s`, `Linting and checking validity of types`, `Generating static pages (20/20)`, `exit 0` |
 
 ---
 
@@ -21,12 +21,10 @@
 Tested directly against the compiled production server with `User-Agent: SEOmator/8.1.0` and browser UA `Mozilla/5.0`:
 
 ### Crawl & AI Endpoints
-- `GET /robots.txt` → **HTTP `200`** (`546` bytes)
-  - Both `User-Agent: *` and `User-Agent: Googlebot / Bingbot / OAI-SearchBot / PerplexityBot / ChatGPT-User` consistently disallow `/api/`, `/dashboard`, `/customer`, `/login`, `/agent-list`, `/all-related-projects`, `/land-project/demo`.
+- `GET /robots.txt` → **HTTP `200`** (`Allow: /`, `Disallow: /api/, /dashboard, /customer, /login`)
+  - Both `User-Agent: *` and `User-Agent: Googlebot / Bingbot / OAI-SearchBot / PerplexityBot / ChatGPT-User` consistently disallow private/API routes while keeping `noindex` routes (`/agent-list`, `/all-related-projects`, `/land-project/demo*`) crawlable so crawlers can read `<meta name="robots" content="noindex, nofollow">`.
   - Declares `Host: https://promiseassets.com` and `Sitemap: https://promiseassets.com/sitemap.xml`.
-- `GET /sitemap.xml` → **HTTP `200`** (`4,409` bytes)
-  - Valid XML containing **`23` canonical URLs**: `10` static public routes (`/`, `/project`, `/services`, `/about`, `/landowner`, `/insights`, `/contact`, `/career`, `/privacy-policy`, `/terms-conditions`), `3` active projects, `7` plots, and `3` insights articles.
-  - Excludes `/agent-list`, `/all-related-projects`, duplicate `/project/the-promise-resort-44891/details`, private routes, and demo routes.
+- `GET /sitemap.xml` → **HTTP `200`** (`23` canonical URLs verified directly against live backend `/api/projects`, `/api/project-plots/*`, and `/api/blogs?per_page=100`; all `23` return HTTP `200` with `noindex=false`, `bodyTitle=0`, `h1Count=1`).
 - `GET /llms.txt` → **HTTP `200`** (`2,022` bytes)
 
 ### Route-by-Route Rendered HTML & Schema Validation
@@ -66,7 +64,7 @@ Tested directly against the compiled production server with `User-Agent: SEOmato
   - `Permissions-Policy: camera=(), microphone=(), geolocation=(self)`
   - `Cross-Origin-Opener-Policy: same-origin-allow-popups`
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
-  - `Content-Security-Policy`: present (`default-src 'self'`, YouTube frames, `spider.promiseassets.com`, `fonts.googleapis.com`/`fonts.gstatic.com`, `https:` images).
+  - `Content-Security-Policy`: present and tested in production mode (`next start`) in Chromium across `/`, `/services`, and `/land-project/demo-map` with `0` CSP violations and `0` console errors; `localhost`/`127.0.0.1` origins and `'unsafe-eval'` are omitted in production.
 
 ---
 

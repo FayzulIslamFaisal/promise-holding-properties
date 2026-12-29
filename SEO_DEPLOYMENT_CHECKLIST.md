@@ -42,11 +42,11 @@ Verify these exact variables are configured in the production hosting environmen
 - `/sitemap.xml` dynamically fetches projects, project plots, and paginated blogs via `Promise.allSettled` and safely falls back to the 10 verified static routes if an upstream API fails.
 
 ### CSP Resource Compatibility
-- `Content-Security-Policy` in `next.config.ts` permits:
-  - Scripts: `'self'`, `'unsafe-inline'`, `'unsafe-eval'`, `https://www.youtube.com`, `https://www.gstatic.com`, `https://static.cloudflareinsights.com`
+- `Content-Security-Policy` in `next.config.ts` scopes `http://127.0.0.1:8000`, `http://localhost:8000`, and `'unsafe-eval'` strictly to `NODE_ENV !== "production"`; production CSP permits only:
+  - Scripts: `'self'`, `'unsafe-inline'`, `https://www.youtube.com`, `https://www.gstatic.com`, `https://static.cloudflareinsights.com`
   - Styles/Fonts: `https://fonts.googleapis.com`, `https://fonts.gstatic.com`
   - Images: `'self'`, `data:`, `blob:`, `https:` (covers `spider.promiseassets.com`, `images.unsplash.com`, OpenStreetMap `https://{s}.tile.openstreetmap.org`)
-  - API/Connect: `'self'`, `https://spider.promiseassets.com`, `https://www.youtube.com`
+  - API/Connect: `'self'`, `https://spider.promiseassets.com`, `https://www.youtube.com`, `https://cloudflareinsights.com`
   - Frames: `'self'`, `https://www.youtube.com`, `https://www.youtube-nocookie.com`
 - If Google Analytics 4 (`gtag.js` / GTM) is later enabled, add `https://www.googletagmanager.com` to `script-src` and `https://www.google-analytics.com` to `connect-src`/`img-src`.
 
