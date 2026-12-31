@@ -45,10 +45,15 @@ const ServicesPageClient = ({
       : "09647 444 444";
   const email = settings?.general_settings?.site_email || "info@promiseassets.com";
 
+  const INITIAL_VALUES_COUNT = 4;
+  const INITIAL_FAQS_COUNT = 5;
+
   const [selectedCategory, setSelectedCategory] =
     useState<ServiceCategory>("All");
   const [selectedStep, setSelectedStep] = useState(0);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [showAllValues, setShowAllValues] = useState(false);
+  const [showAllFaqs, setShowAllFaqs] = useState(false);
   const [activeServiceDialog, setActiveServiceDialog] =
     useState<EnrichedService | null>(null);
   const [contactSubject, setContactSubject] = useState<string | null>(null);
@@ -359,32 +364,58 @@ const ServicesPageClient = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            {values.map((val) => (
-              <article
-                key={val.id}
-                className="flex gap-[15px] border-t border-[#4d5048] px-0 py-[25px] md:px-[17px]"
-              >
-                <div className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[6px] border border-[#5c6251] bg-[#4a4d41] p-2">
-                  <Image
-                    src={val.icon}
-                    alt=""
-                    width={26}
-                    height={26}
-                    unoptimized
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <div>
-                  <h3 className="mt-[3px] mb-2 text-[16px] font-bold leading-[1.25] tracking-normal text-white">
-                    {val.title}
-                  </h3>
-                  <p className="m-0 text-[14px] leading-[1.45] text-[#bec5b9]">
-                    {val.description}
-                  </p>
-                </div>
-              </article>
-            ))}
+          <div>
+            <div id="values-grid" className="grid grid-cols-1 md:grid-cols-2">
+              {values.map((val, idx) => {
+                const isExtraCollapsed = !showAllValues && idx >= INITIAL_VALUES_COUNT;
+                return (
+                  <article
+                    key={val.id}
+                    hidden={isExtraCollapsed}
+                    className={
+                      isExtraCollapsed
+                        ? "hidden"
+                        : "flex gap-[15px] border-t border-[#4d5048] px-0 py-[25px] md:px-[17px]"
+                    }
+                  >
+                    <div className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[6px] border border-[#5c6251] bg-[#4a4d41] p-2">
+                      <Image
+                        src={val.icon}
+                        alt=""
+                        width={26}
+                        height={26}
+                        unoptimized
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="mt-[3px] mb-2 text-[16px] font-bold leading-[1.25] tracking-normal text-white">
+                        {val.title}
+                      </h3>
+                      <p className="m-0 text-[14px] leading-[1.45] text-[#bec5b9]">
+                        {val.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {values.length > INITIAL_VALUES_COUNT && (
+              <div className="mt-4 border-t border-[#4d5048] pt-5 md:px-[17px]">
+                <button
+                  type="button"
+                  aria-expanded={showAllValues}
+                  aria-controls="values-grid"
+                  onClick={() => setShowAllValues((prev) => !prev)}
+                  className="inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-[7px] border border-[#77786e] bg-transparent px-5 py-2.5 text-[14px] font-bold text-[#e0c580] transition-all hover:border-[#c3a45d] hover:bg-white/10"
+                >
+                  {showAllValues
+                    ? "Show Fewer"
+                    : `Show All (${values.length})`}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -520,43 +551,67 @@ const ServicesPageClient = ({
           </div>
 
           <div>
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div
-                  key={faq.id}
-                  className={[
-                    "border-b border-[#e3e4de] dark:border-[#44473f]",
-                    idx === 0 ? "border-t" : "",
-                  ].join(" ")}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-5 border-0 bg-transparent py-[18px] text-left text-[16px] font-semibold leading-[1.35] text-inherit md:py-[23px] md:text-[17px]"
-                  >
-                    <span>{faq.question}</span>
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 text-[23px] font-normal leading-none text-[#8b6c2e] dark:text-[#e0c580]"
-                    >
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
-                  <p
-                    hidden={!isOpen}
+            <div id="faq-list">
+              {faqs.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                const isExtraCollapsed = !showAllFaqs && idx >= INITIAL_FAQS_COUNT;
+                return (
+                  <div
+                    key={faq.id}
+                    hidden={isExtraCollapsed}
                     className={
-                      isOpen
-                        ? "m-0 pr-7 pb-[19px] text-[15px] leading-[1.65] text-[#626660] dark:text-[#c3c5bb]"
-                        : "hidden"
+                      isExtraCollapsed
+                        ? "hidden"
+                        : [
+                            "border-b border-[#e3e4de] dark:border-[#44473f]",
+                            idx === 0 ? "border-t" : "",
+                          ].join(" ")
                     }
                   >
-                    {faq.answer}
-                  </p>
-                </div>
-              );
-            })}
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-5 border-0 bg-transparent py-[18px] text-left text-[16px] font-semibold leading-[1.35] text-inherit md:py-[23px] md:text-[17px]"
+                    >
+                      <span>{faq.question}</span>
+                      <span
+                        aria-hidden="true"
+                        className="shrink-0 text-[23px] font-normal leading-none text-[#8b6c2e] dark:text-[#e0c580]"
+                      >
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                    <p
+                      hidden={!isOpen}
+                      className={
+                        isOpen
+                          ? "m-0 pr-7 pb-[19px] text-[15px] leading-[1.65] text-[#626660] dark:text-[#c3c5bb]"
+                          : "hidden"
+                      }
+                    >
+                      {faq.answer}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {faqs.length > INITIAL_FAQS_COUNT && (
+              <div className="mt-6">
+                <button
+                  type="button"
+                  aria-expanded={showAllFaqs}
+                  aria-controls="faq-list"
+                  onClick={() => setShowAllFaqs((prev) => !prev)}
+                  className="inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-[7px] border border-[#e3e4de] bg-white px-5 py-2.5 text-[14px] font-bold text-[#8b6c2e] transition-all hover:border-[#c3a45d] hover:bg-[#f7f7f4] dark:border-[#44473f] dark:bg-[#20221f] dark:text-[#e0c580] dark:hover:border-[#c3a45d] dark:hover:bg-[#292b27]"
+                >
+                  {showAllFaqs
+                    ? "Show Fewer Questions"
+                    : `Show All Questions (${faqs.length})`}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>

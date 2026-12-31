@@ -213,5 +213,6 @@ describe("Robots & Sitemap regression checks", () => {
       "src/components/services/ServicesPageClient.tsx"
     );
     assert.ok(servicesClientSource.includes("hidden={!isOpen}"));
+    assert.ok(servicesClientSource.includes("hidden={isExtraCollapsed}"));
   });
 });
